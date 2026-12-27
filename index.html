@@ -1,0 +1,3254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Dominó Venezolano · Piloto Vivo (Caricatura 2D Articulada)</title>
+<style>
+  :root {
+    --background: #140f0c;
+    --card: #1f1712;
+    --card-border: #3a2b22;
+    --border: #3a2b22;
+    --foreground: #f5efe8;
+    --muted-foreground: #b8a898;
+    --primary: #d97706;
+    --primary-foreground: #140c05;
+    --error: #ef4444;
+    --warning: #f59e0b;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--background); color: var(--foreground); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; line-height: 1.4; -webkit-font-smoothing: antialiased; }
+  button, input, select { font: inherit; color: inherit; margin: 0; }
+  button { background: transparent; border: 0; }
+
+  .max-w-\[880px\] { max-width: 880px; }
+  .mx-auto { margin-left: auto; margin-right: auto; }
+  .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+  .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+  .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+  .min-w-0 { min-width: 0; }
+
+  .flex { display: flex; }
+  .inline-flex { display: inline-flex; }
+  .flex-1 { flex: 1 1 0%; }
+  .flex-wrap { flex-wrap: wrap; }
+  @media (min-width: 640px) { .sm\:flex-nowrap { flex-wrap: nowrap; } }
+  .items-center { align-items: center; }
+  .justify-between { justify-content: space-between; }
+
+  .gap-0\.5 { gap: 0.125rem; }
+  .gap-1 { gap: 0.25rem; }
+  .gap-1\.5 { gap: 0.375rem; }
+  .pb-1\.5 { padding-bottom: 0.375rem; }
+  .pt-1\.5 { padding-top: 0.375rem; }
+  .p-0\.5 { padding: 0.125rem; }
+  .p-2 { padding: 0.5rem; }
+  .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+  .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+  .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+  .mr-0\.5 { margin-right: 0.125rem; }
+
+  .text-xs { font-size: 0.75rem; line-height: 1rem; }
+  .font-medium { font-weight: 500; }
+  .font-semibold { font-weight: 600; }
+  .whitespace-nowrap { white-space: nowrap; }
+
+  .border { border-width: 1px; border-style: solid; }
+  .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+  .border-t { border-top-width: 1px; border-top-style: solid; }
+  .border-\[var\(--border\)\] { border-color: var(--border); }
+  .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+
+  .rounded-md { border-radius: 0.375rem; }
+  .rounded-lg { border-radius: 0.5rem; }
+  .rounded-xl { border-radius: 0.75rem; }
+  .rounded-full { border-radius: 9999px; }
+
+  .bg-\[var\(--background\)\] { background-color: var(--background); }
+  .bg-\[var\(--card\)\] { background-color: var(--card); }
+  .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+  .text-\[var\(--foreground\)\] { color: var(--foreground); }
+  .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+  .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+  input::placeholder { color: var(--muted-foreground); opacity: 1; }
+
+  .relative { position: relative; }
+  .block { display: block; }
+  .w-full { width: 100%; }
+  .h-full { height: 100%; }
+  .aspect-video { aspect-ratio: 16 / 9; }
+  .overflow-hidden { overflow: hidden; }
+  .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.45), 0 4px 6px -4px rgba(0,0,0,0.4); }
+  .cursor-pointer { cursor: pointer; }
+  .cursor-crosshair { cursor: crosshair; }
+  .select-none { user-select: none; -webkit-user-select: none; }
+  .transition-colors { transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease; }
+  .transition-opacity { transition: opacity 0.15s ease; }
+
+  .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
+  .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+  .hover\:border-\[var\(--error\)\]:hover { border-color: var(--error); }
+  .hover\:border-\[var\(--warning\)\]:hover { border-color: var(--warning); }
+  .hover\:opacity-90:hover { opacity: 0.9; }
+  .focus\:outline-none:focus { outline: none; }
+  .focus\:border-\[var\(--primary\)\]:focus { border-color: var(--primary); }
+</style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="max-w-[880px] mx-auto px-2.5 py-1.5 space-y-1.5 min-w-0">
+    <!-- Top Header Controls Row -->
+    <div class="flex flex-wrap items-center justify-between gap-1.5 pb-1.5 border-b border-[var(--border)] text-xs">
+      <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+          🎬 Piloto Vivo · Caricatura 2D Articulada
+        </span>
+        <span id="status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] font-medium">
+          ● En espera (Tasca viva)
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <!-- Character Switcher -->
+        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 gap-0.5">
+          <button id="btn-char-ender" type="button" class="px-2 py-0.5 rounded-md font-medium transition-colors bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+            👨 Ender (Maracucho)
+          </button>
+          <button id="btn-char-sofia" type="button" class="px-2 py-0.5 rounded-md font-medium transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+            👩 Sofía (Valenciana)
+          </button>
+        </div>
+
+        <!-- Vision Switcher -->
+        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 gap-0.5">
+          <button id="btn-fov-45" type="button" class="px-2 py-0.5 rounded-md font-medium transition-colors bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+            👁️ 45° Tímido
+          </button>
+          <button id="btn-fov-100" type="button" class="px-2 py-0.5 rounded-md font-medium transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+            👁️ 100° Total
+          </button>
+        </div>
+
+        <!-- Camera Head Turn -->
+        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 gap-0.5">
+          <button id="btn-cam-left" type="button" title="Voltear izquierda (A / ←)" class="px-2 py-0.5 rounded-md font-medium transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+            ← Izq
+          </button>
+          <button id="btn-cam-center" type="button" title="Mirar al centro" class="px-2 py-0.5 rounded-md font-medium transition-colors bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+            Centro
+          </button>
+          <button id="btn-cam-right" type="button" title="Voltear derecha (D / →)" class="px-2 py-0.5 rounded-md font-medium transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+            Der →
+          </button>
+        </div>
+
+        <!-- Audio Toggle -->
+        <button id="btn-audio" type="button" class="px-2 py-0.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium transition-colors hover:border-[var(--primary)] cursor-pointer">
+          🔊 Voz + SFX
+        </button>
+      </div>
+    </div>
+
+    <!-- Main 16:9 Animated Stage -->
+    <div class="relative w-full aspect-video rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--card)] shadow-lg">
+      <canvas id="stage" class="block w-full h-full cursor-crosshair select-none" aria-label="Escena interactiva animada de dominó venezolano"></canvas>
+    </div>
+
+    <!-- Bottom Director Bar -->
+    <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-2 space-y-1.5 text-xs">
+      <!-- Action Presets -->
+      <div class="flex flex-wrap items-center gap-1">
+        <span class="text-[var(--muted-foreground)] font-medium mr-0.5">Acciones:</span>
+        <button id="btn-act-banter" type="button" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium transition-colors cursor-pointer">
+          🗣️ Chalequeo
+        </button>
+        <button id="btn-act-wink" type="button" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium transition-colors cursor-pointer">
+          😉 Pasar Seña
+        </button>
+        <button id="btn-act-play" type="button" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium transition-colors cursor-pointer">
+          🎲 Jugar Ficha
+        </button>
+        <button id="btn-act-knock" type="button" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium transition-colors cursor-pointer">
+          ✊ Agacharse (Toc-Toc)
+        </button>
+        <button id="btn-act-toast" type="button" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium transition-colors cursor-pointer">
+          🍻 Brindar
+        </button>
+        <button id="btn-act-rage" type="button" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--error)] font-medium transition-colors cursor-pointer">
+          🤬 Calentura
+        </button>
+        <button id="btn-act-blackout" type="button" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--warning)] font-medium transition-colors cursor-pointer">
+          ⚡ Apagón + Velas
+        </button>
+      </div>
+
+      <!-- Custom Lip-Sync & Gesture Input Row -->
+      <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 pt-1.5 border-t border-[var(--card-border)]">
+        <input
+          id="custom-text"
+          type="text"
+          maxlength="140"
+          placeholder="Escribe cualquier frase para que el personaje la diga y la gesticule..."
+          class="flex-1 min-w-0 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)] text-xs"
+        />
+        <select
+          id="custom-emotion"
+          class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] text-xs cursor-pointer"
+        >
+          <option value="happy">😄 Alegre</option>
+          <option value="sly">😏 Picardía</option>
+          <option value="angry">🤬 Arrecho</option>
+          <option value="surprised">😲 Sorprendido</option>
+        </select>
+        <button
+          id="btn-speak-custom"
+          type="button"
+          class="px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap cursor-pointer"
+        >
+          ▶ Decir y Gesticular
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const W = 1280;
+    const H = 720;
+    const INK = '#24130d';
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    const statusBadge = document.getElementById('status-badge');
+
+    // =========================================================================
+    // 1. AUDIO ENGINE (Procedural Web Audio SFX + Web Speech Lip-Sync Audio)
+    // =========================================================================
+    class SoundDirector {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+
+      unlock() {
+        if (!this.enabled) return null;
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      }
+
+      noiseBurst(duration, hpFreq, gainPeak) {
+        const ac = this.unlock();
+        if (!ac || !this.enabled) return;
+        const size = Math.floor(ac.sampleRate * duration);
+        const buf = ac.createBuffer(1, size, ac.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < size; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (size * 0.35));
+        }
+        const src = ac.createBufferSource();
+        src.buffer = buf;
+        const filter = ac.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = hpFreq;
+        const g = ac.createGain();
+        g.gain.setValueAtTime(gainPeak, ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + duration);
+        src.connect(filter);
+        filter.connect(g);
+        g.connect(ac.destination);
+        src.start();
+      }
+
+      playDominoSlam() {
+        const ac = this.unlock();
+        if (!ac || !this.enabled) return;
+        const now = ac.currentTime;
+        // Bone click
+        const o1 = ac.createOscillator();
+        const g1 = ac.createGain();
+        o1.type = 'triangle';
+        o1.frequency.setValueAtTime(920, now);
+        o1.frequency.exponentialRampToValueAtTime(210, now + 0.06);
+        g1.gain.setValueAtTime(0.26, now);
+        g1.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        o1.connect(g1); g1.connect(ac.destination);
+        o1.start(now); o1.stop(now + 0.09);
+
+        // Wood table thump
+        const o2 = ac.createOscillator();
+        const g2 = ac.createGain();
+        o2.type = 'sine';
+        o2.frequency.setValueAtTime(145, now);
+        o2.frequency.exponentialRampToValueAtTime(48, now + 0.14);
+        g2.gain.setValueAtTime(0.42, now);
+        g2.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        o2.connect(g2); g2.connect(ac.destination);
+        o2.start(now); o2.stop(now + 0.17);
+        this.noiseBurst(0.05, 1600, 0.12);
+      }
+
+      playKnockTwice() {
+        const ac = this.unlock();
+        if (!ac || !this.enabled) return;
+        [0, 0.22].forEach((offset) => {
+          const now = ac.currentTime + offset;
+          const o = ac.createOscillator();
+          const g = ac.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(210, now);
+          o.frequency.exponentialRampToValueAtTime(75, now + 0.09);
+          g.gain.setValueAtTime(0.32, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          o.connect(g); g.connect(ac.destination);
+          o.start(now); o.stop(now + 0.11);
+        });
+      }
+
+      playGlassClink() {
+        const ac = this.unlock();
+        if (!ac || !this.enabled) return;
+        const now = ac.currentTime;
+        [1820, 2710].forEach((freq, idx) => {
+          const o = ac.createOscillator();
+          const g = ac.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(idx === 0 ? 0.18 : 0.11, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          o.connect(g); g.connect(ac.destination);
+          o.start(now); o.stop(now + 0.44);
+        });
+      }
+
+      playCalenturaSlam() {
+        const ac = this.unlock();
+        if (!ac || !this.enabled) return;
+        const now = ac.currentTime;
+        const o = ac.createOscillator();
+        const g = ac.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(115, now);
+        o.frequency.exponentialRampToValueAtTime(34, now + 0.28);
+        g.gain.setValueAtTime(0.38, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        o.connect(g); g.connect(ac.destination);
+        o.start(now); o.stop(now + 0.32);
+        this.noiseBurst(0.24, 900, 0.25);
+      }
+
+      playPowerOutage() {
+        const ac = this.unlock();
+        if (!ac || !this.enabled) return;
+        const now = ac.currentTime;
+        const o = ac.createOscillator();
+        const g = ac.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(240, now);
+        o.frequency.exponentialRampToValueAtTime(38, now + 0.55);
+        g.gain.setValueAtTime(0.18, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+        o.connect(g); g.connect(ac.destination);
+        o.start(now); o.stop(now + 0.6);
+      }
+
+      playMatchStrike() {
+        this.noiseBurst(0.16, 3200, 0.2);
+      }
+
+      speak(text, charId, emotion) {
+        if (!this.enabled || !('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          const voices = window.speechSynthesis.getVoices();
+          const esVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('es'));
+          if (esVoices.length > 0) {
+            const latam = esVoices.find((v) => /ve|co|mx|419|us|cl|ar/i.test(v.lang)) || esVoices[0];
+            u.voice = latam;
+            u.lang = latam.lang;
+          } else {
+            u.lang = 'es-VE';
+          }
+          const basePitch = charId === 'sofia' ? 1.16 : 0.94;
+          u.pitch = emotion === 'angry' ? basePitch - 0.08 : emotion === 'surprised' ? basePitch + 0.1 : basePitch;
+          u.rate = emotion === 'angry' ? 1.12 : emotion === 'sly' ? 0.92 : 1.03;
+          window.speechSynthesis.speak(u);
+        } catch {
+          // Graceful no-op when synthesis unavailable
+        }
+      }
+    }
+    const sfx = new SoundDirector();
+
+    // =========================================================================
+    // 2. SPANISH PHONEME -> VISEME LIP-SYNC ENGINE
+    // =========================================================================
+    function parseSpanishToPhonemes(text) {
+      const clean = (text || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9.,!?\s]/g, ' ');
+
+      const tokens = [];
+      let i = 0;
+      while (i < clean.length) {
+        const ch = clean[i];
+        const two = clean.slice(i, i + 2);
+        if (two === 'ch' || two === 'll' || two === 'rr') {
+          tokens.push({ viseme: two === 'rr' ? 'LTH' : 'SH', dur: 92, stress: 0.55 });
+          i += 2;
+          continue;
+        }
+        if (two === 'qu' || two === 'gu') {
+          tokens.push({ viseme: 'OO', dur: 74, stress: 0.45 });
+          i += 2;
+          continue;
+        }
+        if (ch === ' ') {
+          tokens.push({ viseme: 'REST', dur: 44, stress: 0.05 });
+        } else if (ch === ',' || ch === '.' || ch === '!' || ch === '?') {
+          tokens.push({ viseme: 'REST', dur: ch === ',' ? 150 : 210, stress: 0 });
+        } else if (ch === 'a') {
+          tokens.push({ viseme: 'AA', dur: 112, stress: 0.95 });
+        } else if (ch === 'e' || ch === 'i') {
+          tokens.push({ viseme: 'EE', dur: 98, stress: 0.78 });
+        } else if (ch === 'o' || ch === 'u') {
+          tokens.push({ viseme: 'OO', dur: 108, stress: 0.86 });
+        } else if (ch === 'm' || ch === 'b' || ch === 'p') {
+          tokens.push({ viseme: 'MBP', dur: 82, stress: 0.35 });
+        } else if (ch === 'f' || ch === 'v') {
+          tokens.push({ viseme: 'FV', dur: 84, stress: 0.4 });
+        } else if ('ltnrd'.includes(ch)) {
+          tokens.push({ viseme: 'LTH', dur: 74, stress: 0.48 });
+        } else if ('sczjyghkx'.includes(ch)) {
+          tokens.push({ viseme: 'SH', dur: 78, stress: 0.52 });
+        } else {
+          tokens.push({ viseme: 'AA', dur: 82, stress: 0.6 });
+        }
+        i += 1;
+      }
+      if (tokens.length === 0) {
+        tokens.push({ viseme: 'REST', dur: 400, stress: 0 });
+      }
+      // Build cumulative timeline
+      let cursor = 0;
+      const frames = tokens.map((tok) => {
+        const f = { ...tok, start: cursor, end: cursor + tok.dur };
+        cursor += tok.dur;
+        return f;
+      });
+      return { frames, totalMs: Math.max(950, cursor + 220) };
+    }
+
+    // =========================================================================
+    // 3. STATE & PRESET VENEZUELAN DIALOGUES
+    // =========================================================================
+    const BANTER_LINES = {
+      ender: [
+        { text: '¡Qué molleja, primo! ¡Con esa tranca nos los vamos a llevar en la chapa!', emotion: 'happy' },
+        { text: '¡Vergación! Estás pensando más que un bachiller en examen de física.', emotion: 'sly' },
+        { text: '¡Epa! A mí no me vengas con cuentos chinos, que yo nací con el doble seis en la mano.', emotion: 'happy' },
+        { text: '¡Suelta la piedra, compadre, que la cerveza se nos está calentando!', emotion: 'angry' },
+      ],
+      sofia: [
+        { text: '¡Ay papá! ¿Vas a seguir pensando hasta mañana o pegas esa cochina ya?', emotion: 'sly' },
+        { text: '¡Tranquilo mi rey, que aquí en Valencia jugamos dominó hasta con los ojos cerrados!', emotion: 'happy' },
+        { text: '¡Uy, te vi ese puyazo! No te hagas el loco que estoy mosca contigo.', emotion: 'surprised' },
+        { text: '¡Anota treinta pa nosotros pues, que esta mesa tiene dueña!', emotion: 'happy' },
+      ],
+    };
+
+    const state = {
+      charId: 'ender', // 'ender' | 'sofia'
+      visionMode: '45', // '45' | '100'
+      camPreset: 'center', // 'left' | 'center' | 'right'
+      camX: 0,
+      camY: 0,
+      camTargetX: 0,
+      camTargetY: 0,
+      pointerActive: false,
+      pointerX: 0.5,
+      pointerY: 0.5,
+      hoverDominoIdx: -1,
+      hoverPlayerBeer: false,
+
+      // Hero animation state
+      action: 'idle', // 'idle' | 'talking' | 'wink' | 'play' | 'knock' | 'toast' | 'rage'
+      actionStart: 0,
+      actionEnd: 0,
+      emotion: 'happy', // 'happy' | 'sly' | 'angry' | 'surprised'
+      banterIdx: 0,
+
+      // Lip-sync & Speech Bubble
+      speechText: '',
+      speechSpeaker: 'hero',
+      waiterMouthPos: { x: 840, y: 325 },
+      speechFrames: [],
+      speechStart: 0,
+      speechEnd: 0,
+      currentViseme: 'REST',
+      speechStress: 0,
+      bubbleEmotion: 'happy',
+
+      // Spring dynamics
+      headYaw: 0,
+      headPitch: 0,
+      headRoll: 0,
+      hairLag: 0,
+      hairVel: 0,
+      earringAng: 0,
+      earringVel: 0,
+      heroBlush: 0,
+      screenShake: 0,
+      tableBounce: 0,
+      beerRipple: 0,
+      slammedRing: null, // { x, y, start }
+      steamPuffs: [],
+      dustMotes: Array.from({ length: 34 }, (_, i) => ({
+        x: (i * 197) % W,
+        y: 65 + ((i * 89) % 390),
+        r: 1.3 + (i % 3) * 0.9,
+        vx: (i % 2 === 0 ? 1 : -1) * (4 + (i % 5) * 2.5),
+        vy: -5 - (i % 4) * 2.2,
+        phase: i * 0.8,
+      })),
+
+      // Blink timers
+      heroNextBlink: 2200,
+      heroBlinkStart: -999,
+      rivalNextBlink: 1700,
+      rivalBlinkStart: -999,
+      barmanNextBlink: 2900,
+      barmanBlinkStart: -999,
+      barmanLookAtTableUntil: 0,
+
+      // Player POV Rack & Table Chain
+      playerRack: [
+        [6, 6],
+        [6, 3],
+        [3, 1],
+        [1, 0],
+        [5, 5],
+      ],
+      tableTiles: [
+        { a: 6, b: 6, x: 560, y: 534, rot: 0 },
+        { a: 6, b: 4, x: 616, y: 534, rot: Math.PI / 2 },
+        { a: 4, b: 2, x: 672, y: 534, rot: Math.PI / 2 },
+        { a: 2, b: 5, x: 726, y: 526, rot: 0.16 },
+      ],
+      povRightAnim: { active: false, start: 0, targetX: 740, targetY: 530, tile: null },
+      povLeftAnim: { active: false, start: 0 },
+      playerScoreNos: 48,
+      playerScoreEllos: 34,
+
+      // Blackout 3-Phase State ('none' | 'pitch_black' | 'lighting_candles' | 'candles_lit')
+      blackoutPhase: 'none',
+      blackoutStart: 0,
+      candlesLit: [false, false, false],
+      matchSparks: [],
+      knockBursts: [],
+    };
+
+    // =========================================================================
+    // 4. SPEECH & ACTION TRIGGERS
+    // =========================================================================
+    function setStatus(label) {
+      statusBadge.textContent = label;
+    }
+
+    function speakLine(text, emotion, holdAction, durationHint, speaker = 'hero') {
+      const parsed = parseSpanishToPhonemes(text);
+      const now = performance.now();
+      state.speechText = text;
+      state.speechSpeaker = speaker;
+      state.speechFrames = parsed.frames;
+      state.speechStart = now;
+      state.speechEnd = now + Math.max(durationHint || 0, parsed.totalMs);
+      state.bubbleEmotion = emotion || 'happy';
+
+      if (speaker === 'hero') {
+        state.emotion = emotion || 'happy';
+        if (holdAction) {
+          state.action = holdAction;
+          state.actionStart = now;
+          state.actionEnd = Math.max(state.speechEnd + 250, now + 2200);
+        } else {
+          state.action = 'talking';
+          state.actionStart = now;
+          state.actionEnd = state.speechEnd + 250;
+        }
+      }
+
+      sfx.speak(text, state.charId, emotion);
+    }
+
+    function triggerBanter() {
+      const pool = BANTER_LINES[state.charId];
+      const pick = pool[state.banterIdx % pool.length];
+      state.banterIdx += 1;
+      setStatus('🗣️ Hablando (lip-sync + gestos)');
+      speakLine(pick.text, pick.emotion, 'talking');
+    }
+
+    function triggerWink() {
+      const text =
+        state.charId === 'sofia'
+          ? 'Psst... ojo con la pinta de cinco, que estoy falla...'
+          : 'Pssst... cuadro a tres sin que la vecina se pille la seña...';
+      setStatus('😉 Pasando Seña');
+      speakLine(text, 'sly', 'wink', 2900);
+    }
+
+    function triggerPlayTile(forcedTile, fromPlayer = false) {
+      const now = performance.now();
+      if (fromPlayer) {
+        state.povRightAnim = {
+          active: true,
+          start: now,
+          targetX: 775,
+          targetY: 534,
+          tile: forcedTile,
+        };
+        setTimeout(() => {
+          sfx.playDominoSlam();
+          state.tableBounce = 1.0;
+          state.beerRipple = 0.85;
+          state.slammedRing = { x: 775, y: 534, start: performance.now() };
+          state.barmanLookAtTableUntil = performance.now() + 2200;
+          const t = forcedTile || [6, 3];
+          state.tableTiles.push({
+            a: t[0],
+            b: t[1],
+            x: 778 + (state.tableTiles.length % 3) * 8,
+            y: 534 + ((state.tableTiles.length % 2) * 22 - 10),
+            rot: (Math.random() - 0.5) * 0.25,
+          });
+          if (state.tableTiles.length > 9) state.tableTiles.splice(4, 1);
+          const reply =
+            state.charId === 'sofia'
+              ? '¡Esooo mi socio! ¡Así se tranca esa pinta con categoría!'
+              : '¡Toma pues! ¡Buena piedra echaste ahí, compadre!';
+          speakLine(reply, 'happy', 'talking');
+          setStatus('🎲 Jugada en mesa');
+        }, 230);
+        return;
+      }
+
+      setStatus('🎲 Jugando piedra');
+      speakLine('¡Agárrense que ahí va la piedra mía! ¡Pum!', 'happy', 'play', 2500);
+      setTimeout(() => {
+        if (state.action === 'play') {
+          sfx.playDominoSlam();
+          state.tableBounce = 1.0;
+          state.beerRipple = 0.9;
+          state.slammedRing = { x: 640, y: 505, start: performance.now() };
+          state.barmanLookAtTableUntil = performance.now() + 2000;
+          state.tableTiles.push({
+            a: Math.floor(Math.random() * 6) + 1,
+            b: Math.floor(Math.random() * 6) + 1,
+            x: 505 + (state.tableTiles.length % 4) * 14,
+            y: 526,
+            rot: (Math.random() - 0.5) * 0.2,
+          });
+          if (state.tableTiles.length > 9) state.tableTiles.splice(4, 1);
+        }
+      }, 620);
+    }
+
+    function triggerKnock() {
+      const now = performance.now();
+      setStatus('✊ Agachándose (Toc-Toc)');
+      speakLine('¡Toc-toc! Voy agachado, no tengo ni una de esa pinta.', 'sly', 'knock', 2500);
+      setTimeout(() => {
+        sfx.playKnockTwice();
+        state.knockBursts.push({ x: 690, y: 472, start: performance.now(), text: 'TOC!' });
+        setTimeout(() => {
+          state.knockBursts.push({ x: 705, y: 468, start: performance.now(), text: 'TOC!' });
+        }, 220);
+      }, 360);
+    }
+
+    function triggerToast(withPovLeft = true) {
+      const now = performance.now();
+      setStatus('🍻 ¡Salud en la mesa!');
+      if (withPovLeft) {
+        state.povLeftAnim = { active: true, start: now };
+      }
+      speakLine(
+        state.charId === 'sofia'
+          ? '¡Salud pues! ¡Que esa fría nos traiga pura suerte!'
+          : '¡Salud mi llave! ¡Una polar bien vestida de novia!',
+        'happy',
+        'toast',
+        3100
+      );
+      setTimeout(() => {
+        sfx.playGlassClink();
+        state.beerRipple = 0.7;
+      }, 540);
+    }
+
+    function triggerRage() {
+      const now = performance.now();
+      setStatus('🤬 ¡Calentura al 100 %!');
+      speakLine(
+        state.charId === 'sofia'
+          ? '¡No puede ser! ¡Me ahorcaste el doble seis otra vez, chico!'
+          : '¡Me lleva el diablo! ¡Cómo vas a repetir la pinta sabiendo que voy fallo!',
+        'angry',
+        'rage',
+        3400
+      );
+      setTimeout(() => {
+        sfx.playCalenturaSlam();
+        state.screenShake = 1.0;
+        state.tableBounce = 1.25;
+        state.beerRipple = 1.2;
+        state.barmanLookAtTableUntil = performance.now() + 2600;
+        for (let i = 0; i < 6; i++) {
+          state.steamPuffs.push({
+            side: i % 2 === 0 ? -1 : 1,
+            start: performance.now() + i * 260,
+          });
+        }
+      }, 340);
+    }
+
+    function toggleBlackout() {
+      const now = performance.now();
+      const btn = document.getElementById('btn-act-blackout');
+      if (state.blackoutPhase !== 'none') {
+        state.blackoutPhase = 'none';
+        state.candlesLit = [false, false, false];
+        btn.textContent = '⚡ Apagón + Velas';
+        setStatus('💡 Volvió la luz');
+        speakLine('¡Al fin llegó la luz! ¡Nadie mueva sus fichas!', 'happy', 'talking');
+        return;
+      }
+
+      btn.textContent = '💡 Volver Luz';
+      state.blackoutPhase = 'pitch_black';
+      state.blackoutStart = now;
+      state.candlesLit = [false, false, false];
+      sfx.playPowerOutage();
+      setStatus('⚡ Apagón (Solo ojos)');
+      speakLine(
+        state.charId === 'sofia'
+          ? '¡Ay Dios mío, se fue la luz! ¡Manos quietas arriba de la mesa!'
+          : '¡Se fue el bloque otra vez! ¡Cuidado cambian una piedra en lo oscuro!',
+        'surprised',
+        'talking',
+        3000
+      );
+    }
+
+    // =========================================================================
+    // 5. VECTOR HELPERS (Rounded Rect, Cel Shading, IK Arm, Cartoon Hands)
+    // =========================================================================
+    function roundRectPath(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.lineTo(x + w - rad, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+      ctx.lineTo(x + w, y + h - rad);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      ctx.lineTo(x + rad, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+      ctx.lineTo(x, y + rad);
+      ctx.quadraticCurveTo(x, y, x + rad, y);
+      ctx.closePath();
+    }
+
+    function drawTaperedLimb(x1, y1, x2, y2, r1, r2, fill, stroke = INK, lw = 3.2) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy) || 1;
+      const ang = Math.atan2(dy, dx);
+      const nx = -dy / len;
+      const ny = dx / len;
+
+      ctx.beginPath();
+      ctx.moveTo(x1 + nx * r1, y1 + ny * r1);
+      ctx.lineTo(x2 + nx * r2, y2 + ny * r2);
+      ctx.arc(x2, y2, r2, ang + Math.PI / 2, ang - Math.PI / 2, true);
+      ctx.lineTo(x1 - nx * r1, y1 - ny * r1);
+      ctx.arc(x1, y1, r1, ang - Math.PI / 2, ang + Math.PI / 2, true);
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      if (lw > 0) {
+        ctx.lineWidth = lw;
+        ctx.strokeStyle = stroke;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+      }
+    }
+
+    function solveTwoBoneIK(sx, sy, tx, ty, l1, l2, bendSign) {
+      const dx = tx - sx;
+      const dy = ty - sy;
+      const rawDist = Math.hypot(dx, dy) || 0.001;
+      const maxReach = l1 + l2 - 3;
+      const dist = Math.min(rawDist, maxReach);
+      const exGoal = sx + (dx / rawDist) * dist;
+      const eyGoal = sy + (dy / rawDist) * dist;
+
+      const baseAng = Math.atan2(eyGoal - sy, exGoal - sx);
+      const cosA = Math.max(-1, Math.min(1, (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)));
+      const elbowAng = baseAng + bendSign * Math.acos(cosA);
+      return {
+        ex: sx + Math.cos(elbowAng) * l1,
+        ey: sy + Math.sin(elbowAng) * l1,
+        wx: exGoal,
+        wy: eyGoal,
+      };
+    }
+
+    function drawDominoTile(cx, cy, w, h, rot, a, b, opts = {}) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot);
+
+      if (!opts.noShadow) {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.34)';
+        roundRectPath(-w / 2 + 4, -h / 2 + 5, w, h, w * 0.16);
+        ctx.fill();
+      }
+
+      const grad = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+      grad.addColorStop(0, opts.highlight ? '#fffdf5' : '#faf3e0');
+      grad.addColorStop(1, '#e6d8bc');
+      roundRectPath(-w / 2, -h / 2, w, h, w * 0.16);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.lineWidth = opts.highlight ? 3.2 : 2.2;
+      ctx.strokeStyle = opts.highlight ? '#f59e0b' : '#3a2215';
+      ctx.stroke();
+
+      // Center bar + brass spinner dot
+      ctx.strokeStyle = '#3a2215';
+      ctx.lineWidth = Math.max(1.5, w * 0.05);
+      ctx.beginPath();
+      ctx.moveTo(-w * 0.38, 0);
+      ctx.lineTo(w * 0.38, 0);
+      ctx.stroke();
+
+      ctx.fillStyle = '#b7791f';
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(1.8, w * 0.065), 0, Math.PI * 2);
+      ctx.fill();
+
+      const pipColor = (val) => (val === 6 ? '#8b1e1e' : val === 5 ? '#1b4332' : val === 4 ? '#1d3557' : '#1b1410');
+      const drawHalfPips = (val, yCenter) => {
+        const s = w * 0.25;
+        const r = Math.max(1.6, w * 0.088);
+        const coords = [];
+        if (val === 1) coords.push([0, 0]);
+        else if (val === 2) coords.push([-s, -s], [s, s]);
+        else if (val === 3) coords.push([-s, -s], [0, 0], [s, s]);
+        else if (val === 4) coords.push([-s, -s], [s, -s], [-s, s], [s, s]);
+        else if (val === 5) coords.push([-s, -s], [s, -s], [0, 0], [-s, s], [s, s]);
+        else if (val === 6) coords.push([-s, -s], [s, -s], [-s, 0], [s, 0], [-s, s], [s, s]);
+        ctx.fillStyle = pipColor(val);
+        for (const [px, py] of coords) {
+          ctx.beginPath();
+          ctx.arc(px, yCenter + py, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      };
+
+      drawHalfPips(a, -h * 0.25);
+      drawHalfPips(b, h * 0.25);
+      ctx.restore();
+    }
+
+    function drawBeerGlass(cx, cy, scale, tiltRad, rippleAmt, fillRatio = 0.78) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+
+      // Coaster when standing upright
+      if (Math.abs(tiltRad) < 0.05) {
+        ctx.fillStyle = '#7c4722';
+        ctx.beginPath();
+        ctx.ellipse(0, 26, 28, 8.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = INK;
+        ctx.stroke();
+      }
+
+      ctx.rotate(tiltRad);
+
+      // Glass body trapezoid
+      ctx.beginPath();
+      ctx.moveTo(-19, -36);
+      ctx.lineTo(19, -36);
+      ctx.lineTo(15, 24);
+      ctx.lineTo(-15, 24);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(232, 244, 250, 0.24)';
+      ctx.fill();
+      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+      ctx.stroke();
+
+      // Golden beer interior
+      const topBeerY = 22 - 54 * fillRatio + Math.sin(performance.now() * 0.015) * rippleAmt * 3;
+      ctx.beginPath();
+      ctx.moveTo(-16.5, topBeerY);
+      ctx.lineTo(16.5, topBeerY - Math.sin(tiltRad) * 6);
+      ctx.lineTo(13.5, 22);
+      ctx.lineTo(-13.5, 22);
+      ctx.closePath();
+      const bGrad = ctx.createLinearGradient(0, topBeerY, 0, 22);
+      bGrad.addColorStop(0, '#f59e0b');
+      bGrad.addColorStop(1, '#b45309');
+      ctx.fillStyle = bGrad;
+      ctx.fill();
+
+      // Creamy white foam crown
+      ctx.fillStyle = '#fffdf5';
+      ctx.beginPath();
+      ctx.ellipse(0, topBeerY, 17, 5.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(-8, topBeerY - 2, 5, 0, Math.PI * 2);
+      ctx.arc(0, topBeerY - 3, 6, 0, Math.PI * 2);
+      ctx.arc(9, topBeerY - 1.5, 4.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Glass shine highlight
+      ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(-12, -28);
+      ctx.lineTo(-10, 14);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawCartoonHand(x, y, angle, sideSign, pose, skinHex, nowMs) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.scale(sideSign, 1);
+
+      const shadowHex = state.charId === 'sofia' ? '#bd7c55' : '#ad6a43';
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 2.8;
+
+      if (pose === 'fist_slam' || pose === 'knock') {
+        // Clenched knuckles fist
+        roundRectPath(-17, -14, 34, 28, 12);
+        ctx.fillStyle = skinHex;
+        ctx.fill();
+        ctx.stroke();
+        // Knuckle crease lines
+        ctx.beginPath();
+        ctx.moveTo(-8, -2); ctx.lineTo(-8, 12);
+        ctx.moveTo(0, -3); ctx.lineTo(0, 12);
+        ctx.moveTo(8, -2); ctx.lineTo(8, 12);
+        ctx.stroke();
+        // Thumb tucked
+        ctx.beginPath();
+        ctx.ellipse(-6, -11, 10, 5.5, 0.2, 0, Math.PI * 2);
+        ctx.fillStyle = shadowHex;
+        ctx.fill();
+        ctx.stroke();
+      } else if (pose === 'point') {
+        // Palm + curled fingers + extended index
+        roundRectPath(-14, -10, 26, 22, 9);
+        ctx.fillStyle = skinHex;
+        ctx.fill();
+        ctx.stroke();
+        // Extended index finger
+        drawTaperedLimb(8, -4, 32, -8, 4.8, 3.6, skinHex, INK, 2.6);
+        // Curled thumb
+        ctx.beginPath();
+        ctx.ellipse(2, -11, 8, 4.5, 0.4, 0, Math.PI * 2);
+        ctx.fillStyle = skinHex;
+        ctx.fill();
+        ctx.stroke();
+      } else if (pose === 'hold_glass') {
+        // Beer pint held directly in hand!
+        drawBeerGlass(8, -16, 0.92, 0.08, state.beerRipple, 0.72);
+        // Wrapped palm & fingers in front
+        roundRectPath(-13, -10, 26, 24, 9);
+        ctx.fillStyle = skinHex;
+        ctx.fill();
+        ctx.stroke();
+        for (let f = 0; f < 3; f++) {
+          roundRectPath(-2, -9 + f * 7.5, 19, 6.2, 3);
+          ctx.fillStyle = skinHex;
+          ctx.fill();
+          ctx.stroke();
+        }
+      } else if (pose === 'hold_domino') {
+        drawDominoTile(18, 4, 24, 42, -0.25, 6, 4);
+        roundRectPath(-13, -10, 24, 20, 8);
+        ctx.fillStyle = skinHex;
+        ctx.fill();
+        ctx.stroke();
+        drawTaperedLimb(4, -5, 19, -4, 4.4, 3.5, skinHex, INK, 2.4);
+      } else if (pose === 'talk_open') {
+        // Expressive fanned fingers
+        roundRectPath(-13, -11, 25, 22, 9);
+        ctx.fillStyle = skinHex;
+        ctx.fill();
+        ctx.stroke();
+        drawTaperedLimb(8, -8, 25, -15, 4.3, 3.3, skinHex, INK, 2.3);
+        drawTaperedLimb(9, -2, 28, -4, 4.5, 3.4, skinHex, INK, 2.3);
+        drawTaperedLimb(8, 4, 24, 6, 4.2, 3.2, skinHex, INK, 2.3);
+        drawTaperedLimb(-2, -10, 10, -21, 4.6, 3.5, skinHex, INK, 2.3);
+      } else {
+        // Idle relaxed palm
+        roundRectPath(-12, -9, 24, 18, 8);
+        ctx.fillStyle = skinHex;
+        ctx.fill();
+        ctx.stroke();
+        drawTaperedLimb(6, -4, 21, -2, 4.3, 3.3, skinHex, INK, 2.3);
+        drawTaperedLimb(5, 3, 19, 6, 4.0, 3.1, skinHex, INK, 2.3);
+      }
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 6. LAYER 0 & LAYER 1: LIVING TASCA ENVIRONMENT & ANIMATED EXTRAS
+    // =========================================================================
+    function drawTascaBackground(nowMs, pX, pY) {
+      const t = nowMs * 0.001;
+
+      // Upper warm brick wall
+      const wallGrad = ctx.createLinearGradient(0, 0, 0, 480);
+      wallGrad.addColorStop(0, '#2a160f');
+      wallGrad.addColorStop(0.55, '#462216');
+      wallGrad.addColorStop(1, '#31170e');
+      ctx.fillStyle = wallGrad;
+      ctx.fillRect(-120, -40, W + 240, 520);
+
+      // Subtle brick pattern in parallax
+      ctx.save();
+      ctx.translate(pX * 0.45, pY * 0.25);
+      ctx.strokeStyle = 'rgba(22, 10, 6, 0.34)';
+      ctx.lineWidth = 2;
+      for (let row = 0; row < 12; row++) {
+        const y = row * 34;
+        ctx.beginPath();
+        ctx.moveTo(-140, y);
+        ctx.lineTo(W + 140, y);
+        ctx.stroke();
+        const off = (row % 2) * 42;
+        for (let bx = -120 + off; bx < W + 140; bx += 84) {
+          ctx.beginPath();
+          ctx.moveTo(bx, y);
+          ctx.lineTo(bx, y + 34);
+          ctx.stroke();
+        }
+      }
+
+      // Warm wooden wainscoting lower wall
+      ctx.fillStyle = '#33190d';
+      ctx.fillRect(-140, 290, W + 280, 210);
+      ctx.fillStyle = '#532916';
+      ctx.fillRect(-140, 286, W + 280, 10);
+
+      // Ceiling beams
+      ctx.fillStyle = '#1f0f08';
+      ctx.fillRect(-140, -10, W + 280, 32);
+
+      // Left Rear Bar Shelves & Backlit Bottles
+      const shelfGrad = ctx.createLinearGradient(20, 95, 420, 290);
+      shelfGrad.addColorStop(0, 'rgba(255, 194, 102, 0.18)');
+      shelfGrad.addColorStop(1, 'rgba(120, 52, 18, 0.08)');
+      ctx.fillStyle = shelfGrad;
+      roundRectPath(24, 96, 392, 184, 8);
+      ctx.fill();
+      ctx.strokeStyle = '#1d0d07';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      for (const sy of [162, 224]) {
+        ctx.fillStyle = '#5b2e17';
+        ctx.fillRect(30, sy, 380, 10);
+        const bottleColors = ['#15803d', '#b45309', '#991b1b', '#d97706', '#047857', '#78350f', '#ca8a04'];
+        for (let b = 0; b < 9; b++) {
+          const bx = 46 + b * 40;
+          const bh = 36 + (b % 3) * 8;
+          ctx.fillStyle = bottleColors[(b + (sy === 224 ? 3 : 0)) % bottleColors.length];
+          roundRectPath(bx, sy - bh, 18, bh, 4);
+          ctx.fill();
+          ctx.fillRect(bx + 5, sy - bh - 12, 8, 12);
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          // Shine
+          ctx.fillStyle = 'rgba(255,255,255,0.28)';
+          ctx.fillRect(bx + 3, sy - bh + 5, 3, bh - 12);
+        }
+      }
+
+      // Neon Sign "TASCA EL TRANCAZO" upper-left-center
+      const flicker = Math.sin(t * 21) * Math.sin(t * 7.3) > 0.94 ? 0.55 : 1.0;
+      ctx.save();
+      ctx.globalAlpha = flicker;
+      ctx.shadowColor = '#f59e0b';
+      ctx.shadowBlur = 18;
+      roundRectPath(235, 34, 240, 44, 10);
+      ctx.fillStyle = 'rgba(28, 10, 6, 0.85)';
+      ctx.fill();
+      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = '#fb923c';
+      ctx.stroke();
+      ctx.font = 'bold 18px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fde68a';
+      ctx.fillText('★ TASCA EL TRANCAZO ★', 355, 62);
+      ctx.restore();
+
+      // Framed vintage Caracas baseball wall pictures (middle-right wall)
+      for (const [fx, fy, label] of [
+        [520, 118, '⚾'],
+        [780, 130, '🁣'],
+      ]) {
+        roundRectPath(fx, fy, 68, 82, 4);
+        ctx.fillStyle = '#e7d3b0';
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#3d1e0f';
+        ctx.stroke();
+        ctx.font = '26px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#5c2b17';
+        ctx.fillText(label, fx + 34, fy + 50);
+      }
+
+      // Spinning Ceiling Fan top-center
+      ctx.save();
+      ctx.translate(650, 26);
+      const bladeAngle = t * 4.2;
+      for (let i = 0; i < 3; i++) {
+        ctx.save();
+        ctx.rotate(bladeAngle + (i * Math.PI * 2) / 3);
+        ctx.scale(1, 0.22);
+        ctx.fillStyle = '#3e2112';
+        roundRectPath(0, -10, 86, 20, 8);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = '#b7791f';
+      ctx.beginPath();
+      ctx.arc(0, 0, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Warm Swaying Garland (between neon sign and LVBP TV, zero overlap)
+      ctx.beginPath();
+      ctx.moveTo(502, 22);
+      ctx.quadraticCurveTo(689, 82 + Math.sin(t * 1.4) * 5, 876, 24);
+      ctx.strokeStyle = '#170d08';
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+      for (let i = 1; i <= 7; i++) {
+        const u = i / 8;
+        const bx = (1 - u) * (1 - u) * 502 + 2 * (1 - u) * u * 689 + u * u * 876;
+        const by =
+          (1 - u) * (1 - u) * 22 +
+          2 * (1 - u) * u * (82 + Math.sin(t * 1.4) * 5) +
+          u * u * 24 +
+          7;
+        const pulse = 0.72 + Math.sin(t * 3.1 + i * 0.9) * 0.25;
+        ctx.save();
+        ctx.globalAlpha = pulse;
+        const g = ctx.createRadialGradient(bx, by, 1, bx, by, 18);
+        g.addColorStop(0, 'rgba(255, 224, 130, 0.9)');
+        g.addColorStop(1, 'rgba(255, 160, 40, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(bx, by, 18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = i % 2 === 0 ? '#fde047' : '#fb923c';
+        ctx.beginPath();
+        ctx.arc(bx, by, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // LIVE ANIMATED LVBP BASEBALL TV (Top-Right Wall, zero overlap)
+      drawLiveTv(905, 42, 248, 144, nowMs);
+
+      ctx.restore();
+    }
+
+    function drawLiveTv(x, y, w, h, nowMs) {
+      const t = nowMs * 0.001;
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Outer bezel
+      roundRectPath(-6, -6, w + 12, h + 12, 10);
+      ctx.fillStyle = '#18181b';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#09090b';
+      ctx.stroke();
+
+      // Screen clip
+      ctx.save();
+      roundRectPath(0, 0, w, h, 5);
+      ctx.clip();
+
+      // Turf green
+      ctx.fillStyle = '#14532d';
+      ctx.fillRect(0, 0, w, h);
+
+      // Dirt diamond
+      ctx.fillStyle = '#92400e';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5, 38);
+      ctx.lineTo(w * 0.78, 86);
+      ctx.lineTo(w * 0.5, 132);
+      ctx.lineTo(w * 0.22, 86);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#166534';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5, 52);
+      ctx.lineTo(w * 0.71, 86);
+      ctx.lineTo(w * 0.5, 118);
+      ctx.lineTo(w * 0.29, 86);
+      ctx.closePath();
+      ctx.fill();
+
+      // White bases & lines
+      ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5, 38);
+      ctx.lineTo(w * 0.78, 86);
+      ctx.lineTo(w * 0.5, 132);
+      ctx.lineTo(w * 0.22, 86);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Animated pitcher & ball trajectory + runner circling bases
+      const pitchCycle = (t * 0.55) % 1;
+      const ballX = w * 0.5 + Math.sin(pitchCycle * Math.PI * 2) * (pitchCycle > 0.5 ? 54 : 4);
+      const ballY = 86 + (pitchCycle < 0.5 ? pitchCycle * 88 : Math.cos(pitchCycle * Math.PI * 2) * 38);
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(ballX, ballY, 4.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Animated runner between 1st and 2nd
+      const runP = (t * 0.28) % 1;
+      const rx = runP < 0.5 ? w * 0.78 - (runP * 2) * (w * 0.28) : w * 0.5 - ((runP - 0.5) * 2) * (w * 0.28);
+      const ry = runP < 0.5 ? 86 - (runP * 2) * 48 : 38 + ((runP - 0.5) * 2) * 48;
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath();
+      ctx.arc(rx, ry, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Live Broadcast Header
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.68)';
+      ctx.fillRect(0, 0, w, 26);
+      if (Math.sin(t * 5) > 0) {
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath();
+        ctx.arc(14, 13, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillStyle = '#fef3c7';
+      ctx.textAlign = 'left';
+      ctx.fillText('LVBP EN VIVO · 8vo · 3-2', 24, 17);
+
+      // Periodic Home Run banner flash
+      if (t % 9 < 1.8) {
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.88)';
+        ctx.fillRect(42, 64, w - 84, 24);
+        ctx.fillStyle = '#1c1917';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('💥 ¡BATAZO AL JARDÍN!', w / 2, 81);
+      }
+
+      // CRT sheen
+      const sheen = ctx.createLinearGradient(0, 0, w, h);
+      sheen.addColorStop(0, 'rgba(255,255,255,0.12)');
+      sheen.addColorStop(0.5, 'rgba(255,255,255,0)');
+      ctx.fillStyle = sheen;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+      ctx.restore();
+    }
+
+    function drawBarmanAndCounter(nowMs, pX, pY) {
+      const t = nowMs * 0.001;
+      const pouring = Math.floor(t / 4.2) % 2 === 0;
+      const headLook = nowMs < state.barmanLookAtTableUntil ? 0.85 : Math.sin(t * 0.65) * 0.45;
+
+      if (nowMs > state.barmanNextBlink) {
+        state.barmanBlinkStart = nowMs;
+        state.barmanNextBlink = nowMs + 2500 + Math.random() * 2400;
+      }
+      const blinking = nowMs - state.barmanBlinkStart < 130;
+
+      ctx.save();
+      ctx.translate(pX * 0.58, pY * 0.35);
+
+      const bx = 225;
+      const by = 248 + Math.sin(t * 2.3) * 2.2;
+
+      // Torso (White shirt + burgundy vest)
+      roundRectPath(bx - 38, by - 16, 76, 78, 18);
+      ctx.fillStyle = '#991b1b';
+      ctx.fill();
+      ctx.lineWidth = 2.8;
+      ctx.strokeStyle = INK;
+      ctx.stroke();
+      // White V shirt collar
+      ctx.beginPath();
+      ctx.moveTo(bx - 16, by - 16);
+      ctx.lineTo(bx, by + 18);
+      ctx.lineTo(bx + 16, by - 16);
+      ctx.closePath();
+      ctx.fillStyle = '#f8fafc';
+      ctx.fill();
+      ctx.stroke();
+
+      // Head
+      ctx.save();
+      ctx.translate(bx + headLook * 6, by - 46);
+      ctx.fillStyle = '#cf8c63';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 26, 31, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 2.8;
+      ctx.strokeStyle = INK;
+      ctx.stroke();
+
+      // Pompadour Hair
+      ctx.fillStyle = '#26140c';
+      ctx.beginPath();
+      ctx.moveTo(-26, -6);
+      ctx.quadraticCurveTo(-28, -38, 2, -37);
+      ctx.quadraticCurveTo(30, -36, 26, -6);
+      ctx.quadraticCurveTo(10, -20, -26, -6);
+      ctx.fill();
+      ctx.stroke();
+
+      // Mustache + Smile
+      ctx.fillStyle = '#26140c';
+      ctx.beginPath();
+      ctx.moveTo(-14, 11);
+      ctx.quadraticCurveTo(0, 4, 14, 11);
+      ctx.quadraticCurveTo(0, 15, -14, 11);
+      ctx.fill();
+
+      // Eyes
+      const ex = headLook * 5;
+      for (const side of [-9, 9]) {
+        if (blinking) {
+          ctx.beginPath();
+          ctx.moveTo(side + ex - 4, -3);
+          ctx.lineTo(side + ex + 4, -3);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.ellipse(side + ex, -3, 5, 5.8, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#1c1917';
+          ctx.beginPath();
+          ctx.arc(side + ex + headLook * 1.5, -3, 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+
+      // Brass Draft Beer Tap on counter right next to barman
+      const tapX = 305;
+      const tapY = 278;
+      // Right arm animated pulling tap OR wiping glass
+      if (pouring) {
+        const pull = Math.sin(t * 2.5) * 0.14;
+        drawTaperedLimb(bx + 26, by, tapX - 4, tapY - 38 + pull * 22, 10, 8, '#f8fafc', INK, 2.5);
+        drawTaperedLimb(bx - 24, by + 2, tapX - 18, tapY + 4, 10, 8, '#f8fafc', INK, 2.5);
+        // Brass tap & pouring golden beer stream
+        ctx.fillStyle = '#d97706';
+        roundRectPath(tapX - 6, tapY - 36, 12, 42, 4);
+        ctx.fill();
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillRect(tapX - 2, tapY - 12, 4, 24);
+        drawBeerGlass(tapX - 3, tapY + 2, 0.56, -0.18, 0.8, 0.72);
+      } else {
+        // Wiping glass with white bar towel in circular motion
+        const gx = bx + 18 + Math.cos(t * 5) * 7;
+        const gy = by + 16 + Math.sin(t * 5) * 4;
+        drawBeerGlass(bx + 12, by + 22, 0.52, 0, 0.2, 0.15);
+        ctx.fillStyle = '#ffffff';
+        roundRectPath(gx - 8, gy - 8, 16, 16, 4);
+        ctx.fill();
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        drawTaperedLimb(bx + 26, by, gx, gy, 10, 7.5, '#f8fafc', INK, 2.5);
+      }
+
+      // Mahogany Bar Counter
+      const barGrad = ctx.createLinearGradient(0, 294, 0, 410);
+      barGrad.addColorStop(0, '#7c3f1d');
+      barGrad.addColorStop(0.25, '#592912');
+      barGrad.addColorStop(1, '#2b1309');
+      roundRectPath(-40, 294, 485, 115, 6);
+      ctx.fillStyle = barGrad;
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = INK;
+      ctx.stroke();
+      ctx.fillStyle = '#9a5429';
+      ctx.fillRect(-40, 294, 485, 11);
+
+      ctx.restore();
+    }
+
+    function drawBackgroundCouple(nowMs, pX, pY) {
+      const t = nowMs * 0.001;
+      const clinkPhase = (t * 0.45) % 1;
+      const lifting = clinkPhase > 0.62 && clinkPhase < 0.88;
+      const liftY = lifting ? Math.sin(((clinkPhase - 0.62) / 0.26) * Math.PI) * 18 : 0;
+
+      ctx.save();
+      ctx.translate(pX * 0.62, pY * 0.38);
+
+      // Rear wooden booth bench
+      roundRectPath(825, 252, 275, 145, 12);
+      ctx.fillStyle = '#4e1616';
+      ctx.fill();
+      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = INK;
+      ctx.stroke();
+
+      // Guy on left of booth (warm muted ambient tone)
+      const gX = 885;
+      const gY = 304 + Math.sin(t * 3.1) * 2;
+      roundRectPath(gX - 24, gY, 48, 56, 12);
+      ctx.fillStyle = '#1e3a5f';
+      ctx.fill();
+      ctx.stroke();
+      ctx.save();
+      ctx.translate(gX, gY - 22);
+      ctx.rotate(Math.sin(t * 2.2) * 0.06);
+      ctx.fillStyle = '#a46a49';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 17, 20, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#1c100a';
+      ctx.beginPath();
+      ctx.arc(0, -8, 17, Math.PI, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Girl on right of booth
+      const wX = 1025;
+      const wY = 308 + Math.sin(t * 3.4 + 1) * 2.5;
+      roundRectPath(wX - 22, wY, 44, 52, 12);
+      ctx.fillStyle = '#9d174d';
+      ctx.fill();
+      ctx.stroke();
+      ctx.save();
+      ctx.translate(wX, wY - 21);
+      ctx.rotate(-Math.sin(t * 2.4) * 0.07);
+      ctx.fillStyle = '#6b2f1c';
+      ctx.beginPath();
+      ctx.ellipse(0, 6, 22, 26, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#b47755';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 16, 19, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Couple arms & clinking beers!
+      drawTaperedLimb(gX + 18, gY + 14, 945, 326 - liftY, 6, 5, '#1e3a5f', INK, 2);
+      drawTaperedLimb(wX - 18, wY + 14, 965, 326 - liftY, 6, 5, '#b47755', INK, 2);
+      drawBeerGlass(945, 322 - liftY, 0.36, 0.15, 0.2, 0.7);
+      drawBeerGlass(965, 322 - liftY, 0.36, -0.15, 0.2, 0.7);
+
+      // Tiny booth tabletop
+      roundRectPath(892, 336, 130, 66, 6);
+      ctx.fillStyle = '#47210f';
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawWalkingWaiter(nowMs, pX, pY, overrideDark) {
+      const t = nowMs * 0.001;
+      let wx = 640;
+      let wy = 342;
+      let dir = 1;
+      let isCandleRun = false;
+
+      if (state.blackoutPhase === 'lighting_candles') {
+        isCandleRun = true;
+        const p = Math.min(1, (nowMs - state.blackoutStart - 3400) / 3400);
+        // Approach from right side beside hero, stretch match over candles cleanly, then step back right
+        if (p < 0.28) {
+          const k = p / 0.28;
+          wx = 1040 - k * 145;
+          dir = -1;
+        } else if (p < 0.56) {
+          const k = (p - 0.28) / 0.28;
+          wx = 895 - k * 90;
+          dir = -1;
+        } else if (p < 0.82) {
+          const k = (p - 0.56) / 0.26;
+          wx = 805 + k * 45;
+          dir = -1;
+        } else {
+          const k = (p - 0.82) / 0.18;
+          wx = 850 + k * 195;
+          dir = 1;
+        }
+        wy = 364;
+      } else {
+        if (overrideDark) return;
+        const cycle = (t * 0.11) % 2;
+        const goingLeft = cycle > 1;
+        const u = goingLeft ? 2 - cycle : cycle;
+        dir = goingLeft ? -1 : 1;
+        wx = 455 + u * 355;
+        wy = 342;
+      }
+
+      const stride = Math.sin(t * 7.2);
+      const bob = Math.abs(Math.sin(t * 7.2)) * 4.5;
+      state.waiterMouthPos = { x: wx + pX * 0.75, y: wy - bob - 28 + pY * 0.45 };
+
+      ctx.save();
+      ctx.translate(pX * 0.75, pY * 0.45);
+      ctx.translate(wx, wy - bob);
+      ctx.scale(dir, 1);
+
+      // Legs walking behind table top
+      drawTaperedLimb(-7, 45, -7 + stride * 18, 92, 8.5, 7, '#18181b', INK, 2.2);
+      drawTaperedLimb(7, 45, 7 - stride * 18, 92, 8.5, 7, '#27272a', INK, 2.2);
+
+      // Waiter torso (Crisp shirt + dark vest + bowtie)
+      roundRectPath(-24, -14, 48, 64, 12);
+      ctx.fillStyle = '#18181b';
+      ctx.fill();
+      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = INK;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(-11, -14);
+      ctx.lineTo(0, 12);
+      ctx.lineTo(11, -14);
+      ctx.closePath();
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(-5, -13, 10, 5);
+
+      // Waiter Head
+      ctx.save();
+      ctx.translate(0, -38);
+      ctx.fillStyle = '#c9875d';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 19, 23, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#1c100a';
+      ctx.beginPath();
+      ctx.arc(0, -10, 19, Math.PI, Math.PI * 2);
+      ctx.fill();
+      // Eyes
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(6, -3, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#18181b';
+      ctx.beginPath();
+      ctx.arc(7.5, -3, 1.9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      if (isCandleRun) {
+        // Extended hand holding flickering match illuminating waiter & table!
+        drawTaperedLimb(16, 4, 46, 12, 7.5, 6, '#ffffff', INK, 2.2);
+        ctx.strokeStyle = '#d6b07c';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(46, 12);
+        ctx.lineTo(58, -4);
+        ctx.stroke();
+        const fx = 60;
+        const fy = -9;
+        const glow = ctx.createRadialGradient(fx, fy, 4, fx, fy, 155);
+        glow.addColorStop(0, 'rgba(255, 210, 110, 0.92)');
+        glow.addColorStop(0.35, 'rgba(255, 145, 45, 0.42)');
+        glow.addColorStop(1, 'rgba(255, 120, 20, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(fx, fy, 155, 0, Math.PI * 2);
+        ctx.fill();
+        // Teardrop match flame
+        ctx.fillStyle = '#fb923c';
+        ctx.beginPath();
+        ctx.ellipse(fx, fy, 6, 11 + Math.sin(t * 24) * 2, 0.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.ellipse(fx, fy + 3, 3, 6, 0.1, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Waiter carrying raised silver tray with cold beers & tequeños!
+        drawTaperedLimb(14, 2, 28, -26, 7.5, 6, '#ffffff', INK, 2.2);
+        const tilt = Math.sin(t * 7.2) * 0.04;
+        ctx.save();
+        ctx.translate(32, -28);
+        ctx.rotate(tilt);
+        ctx.fillStyle = '#d4d4d8';
+        roundRectPath(-34, -4, 68, 7, 3);
+        ctx.fill();
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        drawBeerGlass(-16, -22, 0.42, 0, 0.3, 0.78);
+        drawBeerGlass(2, -22, 0.42, 0, 0.3, 0.8);
+        // Tequeños
+        ctx.fillStyle = '#eab308';
+        roundRectPath(12, -12, 16, 7, 3);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 7. LAYER 2: LEFT SIDE RIVAL (VALERIA — Silhouette -> Full Color Reveal)
+    // =========================================================================
+    function drawSideRival(nowMs, pX, pY, revealFactor) {
+      const t = nowMs * 0.001;
+      if (nowMs > state.rivalNextBlink) {
+        state.rivalBlinkStart = nowMs;
+        state.rivalNextBlink = nowMs + 2100 + Math.random() * 2300;
+      }
+      const blinking = nowMs - state.rivalBlinkStart < 140;
+      const breathY = Math.sin(t * 2.0 + 0.8) * 3;
+      const shocked = state.action === 'rage' && nowMs - state.actionStart > 280;
+
+      ctx.save();
+      ctx.translate(128 + pX * 0.92, 418 + breathY + pY * 0.5);
+      if (shocked) ctx.translate(-10, -4);
+
+      // Chair back edge left
+      roundRectPath(-108, -110, 32, 180, 12);
+      ctx.fillStyle = '#3b1d0f';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = INK;
+      ctx.stroke();
+
+      // Seated Torso angled right
+      roundRectPath(-62, -22, 114, 140, 36);
+      ctx.fillStyle = '#c2410c';
+      ctx.fill();
+      ctx.stroke();
+
+      // Neck
+      drawTaperedLimb(-4, -56, -4, -12, 17, 19, '#d69770', INK, 3);
+
+      // Hair back
+      ctx.fillStyle = '#2e1018';
+      ctx.beginPath();
+      ctx.ellipse(-20, -82, 50, 62, -0.15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Face 3/4 profile facing right
+      ctx.save();
+      ctx.translate(6, -98);
+      ctx.rotate(Math.sin(t * 1.1) * 0.04 + (shocked ? -0.12 : 0));
+      ctx.fillStyle = '#e0a37b';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 36, 44, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Top hair bangs
+      ctx.fillStyle = '#3b1620';
+      ctx.beginPath();
+      ctx.moveTo(-36, -6);
+      ctx.quadraticCurveTo(-24, -54, 18, -46);
+      ctx.quadraticCurveTo(36, -40, 34, -18);
+      ctx.quadraticCurveTo(0, -32, -36, -6);
+      ctx.fill();
+      ctx.stroke();
+
+      // Gold hoop earring
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(-28, 12, 9.5, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Eye looking toward Ender/Sofía or table
+      const lookX = state.action === 'talking' || state.action === 'rage' ? 5 : 2;
+      if (blinking) {
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.moveTo(8, -6);
+        ctx.lineTo(22, -5);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.ellipse(15, -6, 8, shocked ? 10 : 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#3f2213';
+        ctx.beginPath();
+        ctx.arc(15 + lookX, -6, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(17 + lookX, -8, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Eyebrow & expressive mouth
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(6, shocked ? -22 : -17);
+      ctx.quadraticCurveTo(16, shocked ? -26 : -20, 26, shocked ? -21 : -16);
+      ctx.stroke();
+
+      ctx.beginPath();
+      if (shocked) {
+        ctx.fillStyle = '#7f1d1d';
+        ctx.ellipse(18, 22, 6, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.moveTo(11, 20);
+        ctx.quadraticCurveTo(19, 25, 27, 20);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Arm resting near her tiles
+      drawTaperedLimb(24, 10, 62, 62, 13, 10, '#e0a37b', INK, 2.8);
+
+      // Dramatic Silhouette Overlay when 45° Tímido & user hasn't turned left!
+      if (revealFactor < 0.99) {
+        ctx.save();
+        ctx.globalAlpha = 1 - revealFactor;
+        ctx.fillStyle = '#0e0806';
+        roundRectPath(-120, -175, 225, 315, 24);
+        ctx.fill();
+        // Warm subtle silhouette rim
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.28)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(42, -138);
+        ctx.quadraticCurveTo(56, -70, 62, 55);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 8. LAYER 3: FLAGSHIP HERO CHARACTER RIG (Ender & Sofía)
+    // =========================================================================
+    function drawHeroCharacter(nowMs, pX, pY) {
+      const t = nowMs * 0.001;
+      const isSofia = state.charId === 'sofia';
+      const isTalking = nowMs < state.speechEnd && state.speechSpeaker === 'hero';
+      const actElapsed = nowMs - state.actionStart;
+      const actActive = nowMs < state.actionEnd;
+      const actType = actActive ? state.action : 'idle';
+
+      // Blink update
+      if (nowMs > state.heroNextBlink) {
+        state.heroBlinkStart = nowMs;
+        state.heroNextBlink = nowMs + 2300 + Math.random() * 2500;
+      }
+      const blinking = nowMs - state.heroBlinkStart < 135;
+
+      // Live phoneme evaluation
+      let activeViseme = 'REST';
+      let stress = 0;
+      if (isTalking) {
+        const rel = nowMs - state.speechStart;
+        const frame = state.speechFrames.find((f) => rel >= f.start && rel < f.end);
+        if (frame) {
+          activeViseme = frame.viseme;
+          stress = frame.stress;
+        }
+      }
+      state.currentViseme = activeViseme;
+      state.speechStress = stress;
+
+      // Head tracking + action yaw/pitch/roll
+      let targetYaw = -state.camX * 0.55 + (state.pointerX - 0.5) * 0.35;
+      let targetPitch = (state.pointerY - 0.5) * 0.25 - (isTalking ? stress * 0.12 : 0);
+      let targetRoll = Math.sin(t * 1.3) * 0.025 + (isTalking ? Math.sin(t * 7.5) * 0.045 : 0);
+
+      if (actType === 'wink') {
+        if (actElapsed < 500) targetYaw = -0.65;
+        else if (actElapsed < 1700) {
+          targetYaw = 0.08;
+          targetRoll = 0.09;
+        } else targetYaw = 0;
+      } else if (actType === 'play' || actType === 'knock') {
+        targetPitch = 0.36;
+      } else if (actType === 'toast') {
+        targetYaw = 0.12;
+        targetRoll = -0.07;
+      } else if (actType === 'rage') {
+        targetPitch = actElapsed > 320 && actElapsed < 750 ? 0.32 : -0.08;
+        targetRoll = Math.sin(t * 24) * 0.06;
+      }
+
+      state.headYaw += (targetYaw - state.headYaw) * 0.14;
+      state.headPitch += (targetPitch - state.headPitch) * 0.14;
+      state.headRoll += (targetRoll - state.headRoll) * 0.14;
+
+      // Secondary hair & earring spring physics
+      const hairTarget = -state.headRoll * 26 - state.headYaw * 10 + Math.sin(t * 2.4) * 2.5;
+      state.hairVel = (state.hairVel + (hairTarget - state.hairLag) * 0.16) * 0.82;
+      state.hairLag += state.hairVel;
+
+      const earTarget = -state.headRoll * 1.4 + Math.sin(t * 3.2) * 0.05;
+      state.earringVel = (state.earringVel + (earTarget - state.earringAng) * 0.18) * 0.84;
+      state.earringAng += state.earringVel;
+
+      const blushTarget = actType === 'rage' ? 0.82 : actType === 'toast' || actType === 'wink' ? 0.35 : 0.15;
+      state.heroBlush += (blushTarget - state.heroBlush) * 0.1;
+
+      // Pose offsets
+      const breathY = Math.sin(t * 2.1) * 3.8 - (isTalking ? stress * 3.5 : 0);
+      const leanScale = actType === 'play' || actType === 'knock' ? 1.035 : actType === 'rage' ? 1.05 : 1.0;
+      const hx = 640 + pX * 0.82;
+      const hy = 398 + breathY + pY * 0.55;
+
+      const skin = isSofia ? '#e6ac86' : '#da9b72';
+      const skinShadow = isSofia ? '#c98860' : '#bc7b52';
+      const hairDark = isSofia ? '#4e2416' : '#24140e';
+      const hairLight = isSofia ? '#7b402a' : '#42261c';
+      const shirtFill = isSofia ? '#0f766e' : '#1d4ed8';
+      const shirtShade = isSofia ? '#0b4f4a' : '#1e3a8a';
+
+      ctx.save();
+      ctx.translate(hx, hy);
+      ctx.scale(leanScale, leanScale);
+
+      // Chair Back Behind Hero
+      roundRectPath(-98, -148, 196, 178, 28);
+      ctx.fillStyle = '#4e2612';
+      ctx.fill();
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = INK;
+      ctx.stroke();
+      roundRectPath(-82, -132, 164, 140, 18);
+      ctx.fillStyle = '#38190b';
+      ctx.fill();
+
+      // Sofía Back Hair Flowing Layer (behind neck & shoulders)
+      if (isSofia) {
+        ctx.save();
+        ctx.translate(-state.headYaw * 12 + state.hairLag * 0.65, -108 + state.headPitch * 8);
+        ctx.fillStyle = hairDark;
+        ctx.beginPath();
+        ctx.moveTo(-76, -34);
+        ctx.bezierCurveTo(-96, 20, -90, 96, -64, 134);
+        ctx.quadraticCurveTo(0, 148, 64, 134);
+        ctx.bezierCurveTo(90, 96, 96, 20, 76, -34);
+        ctx.closePath();
+        ctx.fill();
+        ctx.lineWidth = 3.4;
+        ctx.strokeStyle = INK;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Neck (drawn behind torso/collar so neckline overlaps cleanly)
+      drawTaperedLimb(0, -70, 0, -6, isSofia ? 17 : 21, isSofia ? 20 : 24, skin, INK, 3);
+      // Soft chin shadow under jawline
+      ctx.fillStyle = 'rgba(70, 28, 12, 0.24)';
+      ctx.beginPath();
+      ctx.ellipse(0, -52, isSofia ? 17 : 21, 9, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Seated Torso & Collar
+      ctx.beginPath();
+      ctx.moveTo(-88, 92);
+      ctx.quadraticCurveTo(-86, -12, -52, -26);
+      ctx.lineTo(52, -26);
+      ctx.quadraticCurveTo(86, -12, 88, 92);
+      ctx.closePath();
+      const torsoGrad = ctx.createLinearGradient(-80, -30, 80, 90);
+      torsoGrad.addColorStop(0, shirtFill);
+      torsoGrad.addColorStop(1, shirtShade);
+      ctx.fillStyle = torsoGrad;
+      ctx.fill();
+      ctx.lineWidth = 3.6;
+      ctx.strokeStyle = INK;
+      ctx.stroke();
+
+      if (isSofia) {
+        // Stylish off-shoulder neckline + gold pendant (seamless skin overlap)
+        ctx.beginPath();
+        ctx.ellipse(0, -24, 42, 22, 0, 0, Math.PI);
+        ctx.fillStyle = skin;
+        ctx.fill();
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(0, -14, 24, 0.25, Math.PI - 0.25);
+        ctx.stroke();
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.arc(0, 10, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Open guayabera / tropical stripes + gold chain
+        ctx.beginPath();
+        ctx.moveTo(-26, -26);
+        ctx.lineTo(0, 18);
+        ctx.lineTo(26, -26);
+        ctx.closePath();
+        ctx.fillStyle = skin;
+        ctx.fill();
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+        // Guayabera decorative panel stripes
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        ctx.fillRect(-52, -16, 12, 92);
+        ctx.fillRect(40, -16, 12, 92);
+        // Subtle gold chain
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(0, -12, 18, 0.2, Math.PI - 0.2);
+        ctx.stroke();
+      }
+
+      // 2.5D ARTICULATED HEAD GROUP
+      ctx.save();
+      ctx.translate(state.headYaw * 6, -118 + state.headPitch * 8);
+      ctx.rotate(state.headRoll);
+
+      const faceShiftX = state.headYaw * 16;
+      const faceShiftY = state.headPitch * 11;
+
+      // Ears (Left & Right counter-scale smoothly with headYaw!)
+      for (const side of [-1, 1]) {
+        const earScaleX = Math.max(0.45, 1 - side * state.headYaw * 0.45);
+        const ex = side * 58 - state.headYaw * 7;
+        const ey = 4 + faceShiftY * 0.4;
+        ctx.save();
+        ctx.translate(ex, ey);
+        ctx.scale(earScaleX, 1);
+        ctx.fillStyle = skinShadow;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 12, 17, side * 0.14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = INK;
+        ctx.stroke();
+        if (isSofia) {
+          // Swinging gold hoop earring
+          ctx.save();
+          ctx.translate(0, 15);
+          ctx.rotate(state.earringAng);
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.arc(0, 11, 10.5, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      // Head Base Contour
+      ctx.beginPath();
+      if (isSofia) {
+        ctx.moveTo(0, -68);
+        ctx.bezierCurveTo(54, -68, 60, -8, 52, 26);
+        ctx.bezierCurveTo(44, 58, 18, 70, 0, 70);
+        ctx.bezierCurveTo(-18, 70, -44, 58, -52, 26);
+        ctx.bezierCurveTo(-60, -8, -54, -68, 0, -68);
+      } else {
+        ctx.moveTo(0, -68);
+        ctx.bezierCurveTo(58, -68, 62, -6, 54, 30);
+        ctx.bezierCurveTo(48, 56, 24, 68, 0, 68);
+        ctx.bezierCurveTo(-24, 68, -48, 56, -54, 30);
+        ctx.bezierCurveTo(-62, -6, -58, -68, 0, -68);
+      }
+      ctx.closePath();
+      const headGrad = ctx.createLinearGradient(-48, -60, 48, 65);
+      headGrad.addColorStop(0, skin);
+      headGrad.addColorStop(0.85, skin);
+      headGrad.addColorStop(1, skinShadow);
+      ctx.fillStyle = headGrad;
+      ctx.fill();
+      ctx.lineWidth = 3.4;
+      ctx.strokeStyle = INK;
+      ctx.stroke();
+
+      // Animated Cheeks Blush (soft rosy glow / deep crimson during Calentura!)
+      if (state.heroBlush > 0.05) {
+        for (const side of [-1, 1]) {
+          const cx = faceShiftX + side * 34;
+          const cy = faceShiftY + 14;
+          const bGrad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 18);
+          const col = actType === 'rage' ? '220, 38, 38' : '244, 114, 182';
+          bGrad.addColorStop(0, `rgba(${col}, ${state.heroBlush * 0.72})`);
+          bGrad.addColorStop(1, `rgba(${col}, 0)`);
+          ctx.fillStyle = bGrad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Ender Short Sculpted Beard (drawn underneath mouth so lip visemes read cleanly!)
+      if (!isSofia) {
+        ctx.fillStyle = '#291710';
+        ctx.beginPath();
+        ctx.moveTo(faceShiftX - 48, faceShiftY + 8);
+        ctx.quadraticCurveTo(faceShiftX - 44, faceShiftY + 60, faceShiftX, faceShiftY + 69);
+        ctx.quadraticCurveTo(faceShiftX + 44, faceShiftY + 60, faceShiftX + 48, faceShiftY + 8);
+        ctx.quadraticCurveTo(faceShiftX + 34, faceShiftY + 34, faceShiftX + 20, faceShiftY + 26);
+        ctx.quadraticCurveTo(faceShiftX, faceShiftY + 18, faceShiftX - 20, faceShiftY + 26);
+        ctx.quadraticCurveTo(faceShiftX - 34, faceShiftY + 34, faceShiftX - 48, faceShiftY + 8);
+        ctx.closePath();
+        ctx.fill();
+        // Clean skin window around lips so visemes pop
+        ctx.fillStyle = skin;
+        ctx.beginPath();
+        ctx.ellipse(faceShiftX, faceShiftY + 33, 25, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Nose (cel-shaded bridge)
+      ctx.save();
+      ctx.translate(faceShiftX * 1.15, faceShiftY + 6);
+      ctx.fillStyle = skinShadow;
+      ctx.beginPath();
+      ctx.moveTo(0, -14);
+      ctx.quadraticCurveTo(8, 2, 4, 8);
+      ctx.quadraticCurveTo(-2, 11, -7, 7);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(-6, 7);
+      ctx.quadraticCurveTo(1, 11, 7, 6);
+      ctx.stroke();
+      ctx.restore();
+
+      // EYES & EYEBROWS
+      const isWinking = actType === 'wink' && actElapsed > 450 && actElapsed < 1750;
+      const eyeLookX = state.headYaw * 5 + (actType === 'wink' && actElapsed < 450 ? -6 : (state.pointerX - 0.5) * 6);
+      const eyeLookY = (state.pointerY - 0.5) * 4 + (actType === 'play' || actType === 'knock' ? 4 : 0);
+
+      for (const side of [-1, 1]) {
+        const ex = faceShiftX + side * 24;
+        const ey = faceShiftY - 12;
+        const eyeClosed = blinking || (isWinking && side === 1);
+
+        if (eyeClosed) {
+          // Expressive curved winking / blinking lash
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 3.8;
+          ctx.beginPath();
+          if (isWinking && side === 1) {
+            ctx.moveTo(ex - 12, ey + 2);
+            ctx.quadraticCurveTo(ex, ey - 7, ex + 12, ey + 2);
+          } else {
+            ctx.moveTo(ex - 11, ey + 2);
+            ctx.quadraticCurveTo(ex, ey + 6, ex + 11, ey + 2);
+          }
+          ctx.stroke();
+        } else {
+          const openH = state.emotion === 'surprised' ? 14 : state.emotion === 'angry' ? 9.5 : 12;
+          // Sclera
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.ellipse(ex, ey, 12.5, openH, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.lineWidth = 2.6;
+          ctx.strokeStyle = INK;
+          ctx.stroke();
+
+          // Iris & Pupil clipped cleanly inside sclera
+          ctx.save();
+          ctx.beginPath();
+          ctx.ellipse(ex, ey, 11.5, openH - 1, 0, 0, Math.PI * 2);
+          ctx.clip();
+
+          const ix = ex + Math.max(-5, Math.min(5, eyeLookX));
+          const iy = ey + Math.max(-4, Math.min(4, eyeLookY));
+          ctx.fillStyle = isSofia ? '#6d4c3d' : '#4a2e1f';
+          ctx.beginPath();
+          ctx.arc(ix, iy, 6.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#111827';
+          ctx.beginPath();
+          ctx.arc(ix, iy, 3.6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(ix + 2.3, iy - 2.4, 2.0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // Sofía winged upper eyelash
+          if (isSofia) {
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 3.6;
+            ctx.beginPath();
+            ctx.moveTo(ex - 12, ey - 2);
+            ctx.quadraticCurveTo(ex, ey - openH - 2, ex + 15, ey - 4);
+            ctx.stroke();
+          }
+        }
+
+        // Dynamic Eyebrows
+        ctx.strokeStyle = hairDark;
+        ctx.lineWidth = isSofia ? 4.2 : 5.4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        const browY = ey - 18 - (state.emotion === 'surprised' ? 6 : 0) + (isTalking ? stress * -2.5 : 0);
+        if (state.emotion === 'angry') {
+          ctx.moveTo(ex - side * 13, browY - 4);
+          ctx.lineTo(ex + side * 12, browY + 7);
+        } else if (isWinking) {
+          const lift = side === -1 ? -6 : 3;
+          ctx.moveTo(ex - 12, browY + lift);
+          ctx.quadraticCurveTo(ex, browY + lift - 6, ex + 12, browY + lift);
+        } else if (state.emotion === 'sly') {
+          const lift = side === -1 ? -5 : 1;
+          ctx.moveTo(ex - 12, browY + lift);
+          ctx.quadraticCurveTo(ex, browY + lift - 6, ex + 12, browY + lift);
+        } else {
+          ctx.moveTo(ex - 12, browY + 2);
+          ctx.quadraticCurveTo(ex, browY - 5, ex + 12, browY + 2);
+        }
+        ctx.stroke();
+      }
+
+      // 8-VISEME PHONEME MOUTH RENDERER
+      drawMouthViseme(faceShiftX, faceShiftY + 34, activeViseme, state.emotion, isSofia, actType, actElapsed);
+
+      // Ender Subtle Mustache Rim above mouth
+      if (!isSofia) {
+        ctx.fillStyle = '#291710';
+        ctx.beginPath();
+        ctx.moveTo(faceShiftX - 18, faceShiftY + 24);
+        ctx.quadraticCurveTo(faceShiftX, faceShiftY + 14, faceShiftX + 18, faceShiftY + 24);
+        ctx.quadraticCurveTo(faceShiftX, faceShiftY + 19, faceShiftX - 18, faceShiftY + 24);
+        ctx.fill();
+      }
+
+      // FRONT HAIR & SPRING BANGS
+      ctx.save();
+      ctx.translate(faceShiftX * 0.45 + state.hairLag * 0.25, -4);
+      if (isSofia) {
+        ctx.fillStyle = hairDark;
+        ctx.beginPath();
+        ctx.moveTo(-58, -14);
+        ctx.bezierCurveTo(-56, -74, -8, -82, 0, -76);
+        ctx.bezierCurveTo(18, -84, 58, -72, 58, -12);
+        ctx.quadraticCurveTo(28, -42, 4, -34);
+        ctx.quadraticCurveTo(-24, -44, -58, -14);
+        ctx.closePath();
+        ctx.fill();
+        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = INK;
+        ctx.stroke();
+        // Glossy auburn hair highlight
+        ctx.strokeStyle = hairLight;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(-34, -54);
+        ctx.quadraticCurveTo(0, -66, 34, -50);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = hairDark;
+        ctx.beginPath();
+        ctx.moveTo(-55, -16);
+        ctx.bezierCurveTo(-58, -74, -12, -88, 16, -80);
+        ctx.bezierCurveTo(48, -74, 58, -48, 55, -16);
+        ctx.quadraticCurveTo(24, -42, -8, -38);
+        ctx.quadraticCurveTo(-34, -40, -55, -16);
+        ctx.closePath();
+        ctx.fill();
+        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = INK;
+        ctx.stroke();
+        // Hair highlight
+        ctx.strokeStyle = hairLight;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(-26, -62);
+        ctx.quadraticCurveTo(4, -72, 28, -56);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Angry Forehead Cross-Vein (💢) during Calentura
+      if (actType === 'rage') {
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 3.2;
+        const vx = faceShiftX + 34;
+        const vy = faceShiftY - 36;
+        ctx.beginPath();
+        ctx.moveTo(vx - 7, vy - 2); ctx.quadraticCurveTo(vx, vy - 1, vx - 2, vy - 8);
+        ctx.moveTo(vx + 7, vy + 2); ctx.quadraticCurveTo(vx, vy + 1, vx + 2, vy + 8);
+        ctx.stroke();
+      }
+
+      ctx.restore(); // End head group
+
+      // ARTICULATED 2-BONE ARMS & HANDS (Left & Right)
+      // Default resting targets near table edge
+      let lTarget = { x: -102, y: 74, pose: 'idle' };
+      let rTarget = { x: 102, y: 74, pose: 'idle' };
+
+      if (actType === 'talking') {
+        // Dynamic syllable-synced conversational hand gestures!
+        const phrasePhase = t * 5.2;
+        const amp = 14 + stress * 18;
+        lTarget = {
+          x: -115 + Math.cos(phrasePhase) * 14,
+          y: 36 + Math.sin(phrasePhase) * amp,
+          pose: stress > 0.65 ? 'talk_open' : 'idle',
+        };
+        rTarget = {
+          x: 112 + Math.sin(phrasePhase * 0.9) * 16,
+          y: 28 + Math.cos(phrasePhase * 1.1) * amp,
+          pose: Math.sin(t * 2.3) > 0.25 ? 'point' : 'talk_open',
+        };
+      } else if (actType === 'wink') {
+        // Discrete finger touch near lapel/collar during wink
+        rTarget = { x: 52, y: 12, pose: 'point' };
+        lTarget = { x: -102, y: 78, pose: 'idle' };
+      } else if (actType === 'play') {
+        if (actElapsed < 580) {
+          const lift = Math.sin((actElapsed / 580) * Math.PI);
+          rTarget = { x: 74, y: 66 - lift * 62, pose: 'hold_domino' };
+        } else if (actElapsed < 1100) {
+          rTarget = { x: 58, y: 88, pose: 'idle' };
+        } else {
+          rTarget = { x: 118, y: 34, pose: 'talk_open' };
+        }
+        lTarget = { x: -106, y: 76, pose: 'idle' };
+      } else if (actType === 'knock') {
+        const tapA = actElapsed > 340 && actElapsed < 540 ? Math.sin(((actElapsed - 340) / 200) * Math.PI) * 26 : 0;
+        const tapB = actElapsed > 560 && actElapsed < 760 ? Math.sin(((actElapsed - 560) / 200) * Math.PI) * 26 : 0;
+        rTarget = { x: 64, y: 78 - Math.max(tapA, tapB), pose: 'knock' };
+        lTarget = { x: -102, y: 76, pose: 'idle' };
+      } else if (actType === 'toast') {
+        const up = Math.min(1, actElapsed / 450);
+        const sip = actElapsed > 1200 && actElapsed < 2100 ? Math.sin(((actElapsed - 1200) / 900) * Math.PI) : 0;
+        lTarget = {
+          x: -130 + sip * 92 + (1 - up) * 20,
+          y: 72 - up * 98 - sip * 34,
+          pose: 'hold_glass',
+        };
+        rTarget = { x: 110, y: 50, pose: 'talk_open' };
+      } else if (actType === 'rage') {
+        const p = actElapsed;
+        const lift = p < 340 ? (p / 340) * 68 : p < 620 ? Math.max(0, (1 - (p - 340) / 140) * 68) : Math.abs(Math.sin(t * 14)) * 22;
+        lTarget = { x: -84, y: 78 - lift, pose: 'fist_slam' };
+        rTarget = { x: 84, y: 78 - lift, pose: 'fist_slam' };
+      }
+
+      // Draw Left & Right Articulated Arms via 2-bone IK (natural downward elbow bend)
+      const renderArm = (shoulderX, target, bendSign, handSide) => {
+        const ik = solveTwoBoneIK(shoulderX, -4, target.x, target.y, 70, 68, bendSign);
+        if (isSofia) {
+          drawTaperedLimb(shoulderX, -4, ik.ex, ik.ey, 15, 12.5, skin, INK, 3.2);
+          drawTaperedLimb(ik.ex, ik.ey, ik.wx, ik.wy, 12.2, 9.5, skin, INK, 3);
+          ctx.fillStyle = skin;
+          ctx.beginPath();
+          ctx.arc(ik.ex, ik.ey, 11.0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Draw bare forearm first so Ender's shirt sleeve overlaps cleanly at the elbow!
+          drawTaperedLimb(ik.ex, ik.ey, ik.wx, ik.wy, 12.5, 9.5, skin, INK, 3);
+          drawTaperedLimb(shoulderX, -4, ik.ex, ik.ey, 16, 13.5, shirtFill, INK, 3.2);
+        }
+        drawCartoonHand(
+          ik.wx,
+          ik.wy,
+          Math.atan2(ik.wy - ik.ey, ik.wx - ik.ex) * 0.25,
+          handSide,
+          target.pose,
+          skin,
+          nowMs
+        );
+      };
+
+      renderArm(-66, lTarget, -1, -1);
+      renderArm(66, rTarget, 1, 1);
+
+      ctx.restore();
+    }
+
+    function drawMouthViseme(mx, my, viseme, emotion, isSofia, actType, actElapsed) {
+      ctx.save();
+      ctx.translate(mx, my);
+
+      const lipColor = isSofia ? '#b91c4a' : '#8b4a3a';
+      const innerMouth = '#450a0a';
+      const teethColor = '#fffdf7';
+      const tongueColor = '#e11d48';
+
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+
+      if (viseme === 'REST' || viseme === 'MBP') {
+        ctx.strokeStyle = isSofia ? '#9d174d' : INK;
+        ctx.lineWidth = isSofia ? 3.8 : 3.2;
+        ctx.beginPath();
+        if (viseme === 'MBP') {
+          ctx.moveTo(-14, 0);
+          ctx.lineTo(14, 0);
+        } else if (emotion === 'angry' || actType === 'rage') {
+          ctx.moveTo(-15, 4);
+          ctx.quadraticCurveTo(0, -5, 15, 4);
+        } else if (emotion === 'sly') {
+          ctx.moveTo(-14, 1);
+          ctx.quadraticCurveTo(2, 6, 17, -4);
+        } else {
+          ctx.moveTo(-15, -1);
+          ctx.quadraticCurveTo(0, 9, 15, -1);
+        }
+        ctx.stroke();
+        ctx.restore();
+        return;
+      }
+
+      if (viseme === 'FV') {
+        // Upper teeth biting lower lip!
+        ctx.fillStyle = teethColor;
+        roundRectPath(-12, -4, 24, 6.5, 2);
+        ctx.fill();
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+        ctx.strokeStyle = lipColor;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(-14, 4);
+        ctx.quadraticCurveTo(0, 7, 14, 4);
+        ctx.stroke();
+        ctx.restore();
+        return;
+      }
+
+      // Open vowel / consonant apertures (AA, EE, OO, LTH, SH)
+      let w = 16;
+      let h = 10;
+      if (viseme === 'AA') {
+        w = 18;
+        h = 15;
+      } else if (viseme === 'EE') {
+        w = 21;
+        h = 9.5;
+      } else if (viseme === 'OO') {
+        w = 10.5;
+        h = 12;
+      } else if (viseme === 'LTH') {
+        w = 16;
+        h = 10.5;
+      } else if (viseme === 'SH') {
+        w = 15;
+        h = 7.5;
+      }
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(0, 1, w, h, 0, 0, Math.PI * 2);
+      ctx.fillStyle = innerMouth;
+      ctx.fill();
+      ctx.clip();
+
+      // Tongue inside lower half
+      ctx.fillStyle = tongueColor;
+      ctx.beginPath();
+      ctx.ellipse(0, viseme === 'LTH' ? 3 : h * 0.72, w * 0.75, h * 0.55, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Upper teeth strip
+      if (viseme !== 'OO') {
+        ctx.fillStyle = teethColor;
+        ctx.fillRect(-w, -h, w * 2, 5.2);
+      }
+      if (viseme === 'EE') {
+        ctx.fillStyle = teethColor;
+        ctx.fillRect(-w, h - 3.6, w * 2, 4.5);
+      }
+      ctx.restore();
+
+      // Crisp outer lip contour
+      ctx.beginPath();
+      ctx.ellipse(0, 1, w, h, 0, 0, Math.PI * 2);
+      ctx.lineWidth = isSofia ? 3.5 : 2.6;
+      ctx.strokeStyle = isSofia ? lipColor : INK;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 9. LAYER 4: TABLE, PROPS, CANDLES & INTERACTIVE POV HANDS + RACK
+    // =========================================================================
+    function drawTableAndProps(nowMs, pX, pY) {
+      const t = nowMs * 0.001;
+      const bounce = state.tableBounce * 6 * Math.sin(t * 36);
+      const tx = pX * 1.1;
+      const ty = bounce + pY * 0.7;
+
+      ctx.save();
+      ctx.translate(tx, ty);
+
+      // Mahogany Outer Table Rim & Green Baize Felt
+      ctx.beginPath();
+      ctx.moveTo(48, 464);
+      ctx.lineTo(1232, 464);
+      ctx.lineTo(1360, 750);
+      ctx.lineTo(-80, 750);
+      ctx.closePath();
+      ctx.fillStyle = '#4a2310';
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = INK;
+      ctx.stroke();
+
+      // Felt Surface
+      ctx.beginPath();
+      ctx.moveTo(92, 478);
+      ctx.lineTo(1188, 478);
+      ctx.lineTo(1295, 745);
+      ctx.lineTo(-15, 745);
+      ctx.closePath();
+      const feltGrad = ctx.createRadialGradient(640, 565, 35, 640, 585, 560);
+      feltGrad.addColorStop(0, '#27774b');
+      feltGrad.addColorStop(1, '#123e26');
+      ctx.fillStyle = feltGrad;
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#2d1409';
+      ctx.stroke();
+
+      // Left Rival Standing Dominoes
+      for (let i = 0; i < 5; i++) {
+        ctx.fillStyle = '#efe5cf';
+        roundRectPath(192 + i * 24, 488 + i * 7, 17, 29, 3);
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#3a2215';
+        ctx.stroke();
+      }
+
+      // Hero Opponent Hidden Row on Far Rim (behind candles)
+      for (let i = 0; i < 6; i++) {
+        ctx.fillStyle = '#efe5cf';
+        roundRectPath(556 + i * 28, 444, 22, 34, 4);
+        ctx.fill();
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = '#3a2215';
+        ctx.stroke();
+      }
+
+      // Center Played Domino Chain
+      for (const tile of state.tableTiles) {
+        drawDominoTile(tile.x, tile.y, 29, 52, tile.rot, tile.a, tile.b);
+      }
+
+      // Slam Impact Ripple Ring
+      if (state.slammedRing) {
+        const age = nowMs - state.slammedRing.start;
+        if (age < 520) {
+          const p = age / 520;
+          ctx.save();
+          ctx.strokeStyle = `rgba(254, 240, 138, ${1 - p})`;
+          ctx.lineWidth = 3 * (1 - p);
+          ctx.beginPath();
+          ctx.ellipse(state.slammedRing.x, state.slammedRing.y, 20 + p * 66, 10 + p * 28, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          state.slammedRing = null;
+        }
+      }
+
+      // Hero's Personal Beer Pint on table (hidden when raised during Toast!)
+      const heroHoldingGlass = state.action === 'toast' && nowMs < state.actionEnd;
+      if (!heroHoldingGlass) {
+        drawBeerGlass(470, 480, 0.72, 0, state.beerRipple, 0.74);
+      }
+
+      // Wax Candles (shown during blackout or warm candle stage!)
+      if (state.blackoutPhase !== 'none') {
+        const candleSpots = [
+          [432, 505],
+          [640, 488],
+          [848, 505],
+        ];
+        candleSpots.forEach(([cx, cy], idx) => {
+          drawTableCandle(cx, cy, state.candlesLit[idx], nowMs, idx);
+        });
+      }
+
+      // Player Score Notepad (Bottom-Right Corner, centered clear of rack & hand)
+      ctx.save();
+      ctx.translate(1046, 556);
+      ctx.rotate(-0.12);
+      roundRectPath(-58, -42, 116, 84, 6);
+      ctx.fillStyle = '#fefce8';
+      ctx.fill();
+      ctx.lineWidth = 2.4;
+      ctx.strokeStyle = '#44403c';
+      ctx.stroke();
+      ctx.fillStyle = '#b91c1c';
+      ctx.fillRect(-58, -42, 116, 15);
+      ctx.font = 'bold 11px sans-serif';
+      ctx.fillStyle = '#1c1917';
+      ctx.textAlign = 'center';
+      ctx.fillText('NOS  |  ELLOS', 0, -13);
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText(`${state.playerScoreNos}  |  ${state.playerScoreEllos}`, 0, 17);
+      ctx.restore();
+
+      // Player Frosty Beer Pint (Bottom-Left Corner — hidden when left POV hand lifts it!)
+      const povLiftingBeer = state.povLeftAnim.active && nowMs - state.povLeftAnim.start < 1550;
+      if (!povLiftingBeer) {
+        if (state.hoverPlayerBeer) {
+          ctx.save();
+          const hg = ctx.createRadialGradient(248, 582, 12, 248, 582, 60);
+          hg.addColorStop(0, 'rgba(251, 191, 36, 0.52)');
+          hg.addColorStop(1, 'rgba(251, 191, 36, 0)');
+          ctx.fillStyle = hg;
+          ctx.beginPath();
+          ctx.arc(248, 582, 60, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        drawBeerGlass(248, 582, 1.32, 0, state.beerRipple, 0.8);
+      }
+
+      ctx.restore();
+    }
+
+    function drawTableCandle(cx, cy, isLit, nowMs, idx) {
+      const t = nowMs * 0.001 + idx * 1.3;
+      ctx.save();
+      ctx.translate(cx, cy);
+      // Brass saucer
+      ctx.fillStyle = '#a16207';
+      ctx.beginPath();
+      ctx.ellipse(0, 14, 19, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Wax body
+      roundRectPath(-10, -18, 20, 32, 4);
+      ctx.fillStyle = '#fef3c7';
+      ctx.fill();
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      // Wick
+      ctx.strokeStyle = '#1c1917';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, -18);
+      ctx.lineTo(0, -25);
+      ctx.stroke();
+
+      if (isLit) {
+        const sway = Math.sin(t * 7.5) * 2.5;
+        const flickerH = 14 + Math.sin(t * 14) * 2.5;
+        ctx.fillStyle = '#fb923c';
+        ctx.beginPath();
+        ctx.ellipse(sway * 0.5, -31, 6.5, flickerH * 0.72, sway * 0.04, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.ellipse(sway * 0.4, -29, 3.2, flickerH * 0.42, sway * 0.03, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawSculptedPovHand(sideSign, skinHex, holdingGlass) {
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 3;
+
+      ctx.save();
+      ctx.scale(sideSign, 1);
+      // Palm base
+      roundRectPath(-20, -26, 40, 36, 14);
+      ctx.fillStyle = skinHex;
+      ctx.fill();
+      ctx.stroke();
+
+      // Thumb reaching slightly inward toward rack/glass
+      drawTaperedLimb(-14, -14, -30, -34, 8.5, 6.2, skinHex, INK, 2.8);
+      // Four curved foreground fingers
+      drawTaperedLimb(-9, -24, -13, -44, 6.2, 4.8, skinHex, INK, 2.6);
+      drawTaperedLimb(0, -25, -2, -48, 6.4, 4.9, skinHex, INK, 2.6);
+      drawTaperedLimb(9, -24, 9, -44, 6.0, 4.6, skinHex, INK, 2.6);
+      drawTaperedLimb(17, -20, 19, -37, 5.4, 4.2, skinHex, INK, 2.6);
+
+      if (holdingGlass) {
+        drawBeerGlass(2, -46, 1.32, -0.14 * sideSign, state.beerRipple, 0.8);
+        // Finger wrap over glass
+        for (let f = 0; f < 3; f++) {
+          roundRectPath(-16, -54 + f * 9, 26, 7.5, 3.5);
+          ctx.fillStyle = skinHex;
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawPlayerRackAndPovHands(nowMs, pX) {
+      const t = nowMs * 0.001;
+      const rxBase = 640 + pX * 0.35;
+
+      // Wooden Domino Rack Strip at bottom
+      ctx.save();
+      roundRectPath(rxBase - 245, 650, 490, 74, 10);
+      ctx.fillStyle = '#3b1d0d';
+      ctx.fill();
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = INK;
+      ctx.stroke();
+      ctx.fillStyle = '#5c2f17';
+      ctx.fillRect(rxBase - 238, 654, 476, 8);
+
+      // 5 Clickable Ivory Dominoes in Player Rack
+      state.playerRack.forEach(([a, b], i) => {
+        const dx = rxBase - 180 + i * 90;
+        const hovered = state.hoverDominoIdx === i;
+        const dy = hovered ? 630 : 644;
+        drawDominoTile(dx, dy, 62, 104, 0, a, b, { highlight: hovered });
+      });
+      ctx.restore();
+
+      // FIRST-PERSON ARTICULATED CARTOON POV HANDS (Left & Right)
+      const breath = Math.sin(t * 2.2) * 4;
+      const skin = '#d5936a';
+
+      // Left POV Hand (either resting on rail or raising beer glass for toast!)
+      let lx = 212 + pX * 0.25;
+      let ly = 684 + breath;
+      let lRot = 0.2;
+      let lHolding = false;
+      if (state.povLeftAnim.active) {
+        const age = nowMs - state.povLeftAnim.start;
+        if (age < 1550) {
+          lHolding = true;
+          const up = Math.sin((age / 1550) * Math.PI);
+          lx = 225 + up * 110;
+          ly = 684 - up * 135;
+          lRot = 0.2 - up * 0.28;
+        } else {
+          state.povLeftAnim.active = false;
+        }
+      }
+      ctx.save();
+      ctx.translate(lx, ly);
+      ctx.rotate(lRot);
+      // Forearm & blue cuff
+      drawTaperedLimb(-74, 88, -12, 14, 34, 24, '#1e3a8a', INK, 3.4);
+      drawTaperedLimb(-12, 14, 0, -4, 21, 18, skin, INK, 3.2);
+      drawSculptedPovHand(-1, skin, lHolding);
+      ctx.restore();
+
+      // Right POV Hand (reaches hovered tile or animates slam!)
+      let rx = 1002 + pX * 0.25;
+      let ry = 682 + breath;
+      let rRot = -0.22;
+      let rTile = null;
+      if (state.povRightAnim.active) {
+        const age = nowMs - state.povRightAnim.start;
+        if (age < 460) {
+          const k = age / 460;
+          const slamArc = k < 0.55 ? k / 0.55 : 1 - (k - 0.55) / 0.45;
+          rx = 1002 - slamArc * 235;
+          ry = 682 - slamArc * 155;
+          rRot = -0.22 - slamArc * 0.35;
+          if (k < 0.52) rTile = state.povRightAnim.tile;
+        } else {
+          state.povRightAnim.active = false;
+        }
+      } else if (state.hoverDominoIdx >= 0) {
+        const hxTarget = rxBase - 180 + state.hoverDominoIdx * 90 + 44;
+        rx += (hxTarget - rx) * 0.26;
+        ry -= 24;
+      }
+
+      ctx.save();
+      ctx.translate(rx, ry);
+      ctx.rotate(rRot);
+      drawTaperedLimb(74, 88, 12, 14, 34, 24, '#1e3a8a', INK, 3.4);
+      drawTaperedLimb(12, 14, 0, -4, 21, 18, skin, INK, 3.2);
+      if (rTile) {
+        drawDominoTile(-18, -48, 42, 72, 0.12, rTile[0], rTile[1]);
+      }
+      drawSculptedPovHand(1, skin, false);
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 10. BLACKOUT (PITCH BLACK CARTOON EYES ONLY -> CANDLELIGHT OVERLAY)
+    // =========================================================================
+    function drawBlackoutPitchDark(nowMs, pX, pY) {
+      const t = nowMs * 0.001;
+      const flicker = Math.min(1, (nowMs - state.blackoutStart) / 360);
+      // Total pitch-black blackout backdrop
+      ctx.fillStyle = `rgba(3, 3, 6, ${0.4 + flicker * 0.6})`;
+      ctx.fillRect(0, 0, W, H);
+
+      const drawCartoonEyesInDark = (cx, cy, scale, phaseOffset, blinkOffset) => {
+        const bCycle = (nowMs + blinkOffset) % 2400;
+        const blinkAmt = bCycle < 140 ? Math.sin((bCycle / 140) * Math.PI) : 0;
+        const glanceX = Math.sin(t * 3.6 + phaseOffset) * 5.2;
+        const glanceY = Math.cos(t * 2.4 + phaseOffset) * 2.0;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(scale, scale);
+
+        for (const side of [-1, 1]) {
+          const ex = side * 22;
+          ctx.save();
+          ctx.beginPath();
+          ctx.ellipse(ex, 0, 14, 18, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.clip();
+
+          // Darting glossy pupils
+          ctx.fillStyle = '#09090b';
+          ctx.beginPath();
+          ctx.arc(ex + glanceX, glanceY, 6.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(ex + glanceX + 2.4, glanceY - 2.6, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Smooth cartoon top eyelid sweep on blink (no squished outlines!)
+          if (blinkAmt > 0.05) {
+            ctx.fillStyle = '#030306';
+            ctx.fillRect(ex - 16, -20, 32, blinkAmt * 38);
+          }
+          ctx.restore();
+        }
+        ctx.restore();
+      };
+
+      // Hero eyes center, Rival eyes left, Barman eyes far left-back!
+      drawCartoonEyesInDark(640 + pX * 0.82, 268 + pY * 0.55, 1.15, 0.2, 0);
+      drawCartoonEyesInDark(144 + pX * 0.92, 314 + pY * 0.5, 0.88, 1.9, 650);
+      drawCartoonEyesInDark(225 + pX * 0.58, 200 + pY * 0.35, 0.55, 3.3, 1200);
+    }
+
+    function drawCandlelightDarknessOverlay(nowMs, pX, pY) {
+      // Mask dark room with warm glowing radial punches around each lit candle & waiter match
+      ctx.save();
+      ctx.fillStyle = 'rgba(4, 3, 6, 0.82)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+
+      // Re-light table area softly around lit candles with warm additive radial glows
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const candleSpots = [
+        [432 + pX * 1.1, 474 + pY * 0.7],
+        [640 + pX * 1.1, 456 + pY * 0.7],
+        [848 + pX * 1.1, 474 + pY * 0.7],
+      ];
+      candleSpots.forEach(([cx, cy], idx) => {
+        if (!state.candlesLit[idx]) return;
+        const pulse = 1 + Math.sin(nowMs * 0.012 + idx * 2) * 0.06;
+        const grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, 290 * pulse);
+        grad.addColorStop(0, 'rgba(255, 196, 108, 0.58)');
+        grad.addColorStop(0.45, 'rgba(217, 119, 46, 0.25)');
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 290 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 11. COMIC SPEECH BUBBLE, STEAM PUFFS, KNOCK BURSTS & PROGRESSIVE VIGNETTE
+    // =========================================================================
+    function drawSpeechBubble(nowMs, pX) {
+      if (!state.speechText || nowMs > state.speechEnd + 700) return;
+      const elapsed = nowMs - state.speechStart;
+      const charsVisible = Math.min(state.speechText.length, Math.max(1, Math.floor(elapsed / 14)));
+      const shownText = state.speechText.slice(0, charsVisible);
+
+      const isWaiter = state.speechSpeaker === 'waiter';
+      const anchorX = isWaiter ? state.waiterMouthPos.x : 640 + pX * 0.82 + 42;
+      const anchorY = isWaiter ? state.waiterMouthPos.y : 304;
+      const bx = isWaiter
+        ? Math.min(900, Math.max(660, anchorX - 20))
+        : Math.min(820, Math.max(690, 748 + pX * 0.7));
+      const by = isWaiter ? 196 : 212;
+      const maxWidth = 340;
+      ctx.save();
+      ctx.font = 'bold 16px sans-serif';
+
+      // Wrap lines cleanly
+      const words = shownText.split(' ');
+      const lines = [];
+      let line = '';
+      for (const word of words) {
+        const test = line ? line + ' ' + word : word;
+        if (ctx.measureText(test).width > maxWidth - 34) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+
+      const boxW = Math.max(180, Math.min(maxWidth, Math.max(...lines.map((l) => ctx.measureText(l).width)) + 36));
+      const boxH = 26 + lines.length * 22;
+
+      // Tail pointing to speaker's mouth
+      const isDark = state.blackoutPhase === 'pitch_black';
+      ctx.fillStyle = isDark ? '#18181b' : '#fffdf7';
+      ctx.strokeStyle = state.bubbleEmotion === 'angry' ? '#dc2626' : isDark ? '#f59e0b' : INK;
+      ctx.lineWidth = 3;
+
+      ctx.beginPath();
+      ctx.moveTo(bx + 18, by + boxH - 6);
+      ctx.lineTo(anchorX, anchorY);
+      ctx.lineTo(bx + 44, by + boxH - 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      roundRectPath(bx, by, boxW, boxH, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = isDark ? '#fef3c7' : state.bubbleEmotion === 'angry' ? '#991b1b' : '#1c1917';
+      ctx.textAlign = 'left';
+      lines.forEach((ln, idx) => {
+        ctx.fillText(ln, bx + 18, by + 26 + idx * 22);
+      });
+
+      ctx.restore();
+    }
+
+    function drawFxOverlays(nowMs, pX, pY, revealFactor) {
+      // Calentura steam puffs
+      state.steamPuffs = state.steamPuffs.filter((p) => nowMs - p.start < 1200);
+      for (const puff of state.steamPuffs) {
+        const age = nowMs - puff.start;
+        if (age < 0) continue;
+        const u = age / 1200;
+        const sx = 640 + pX * 0.82 + puff.side * (66 + u * 44);
+        const sy = 274 - u * 64;
+        ctx.save();
+        ctx.globalAlpha = (1 - u) * 0.78;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(sx, sy, 10 + u * 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Toc-Toc comic impact bursts
+      state.knockBursts = state.knockBursts.filter((k) => nowMs - k.start < 750);
+      for (const k of state.knockBursts) {
+        const u = (nowMs - k.start) / 750;
+        ctx.save();
+        ctx.globalAlpha = 1 - u;
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillStyle = '#fef08a';
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 4;
+        ctx.strokeText(k.text, k.x + pX, k.y - u * 34);
+        ctx.fillText(k.text, k.x + pX, k.y - u * 34);
+        ctx.restore();
+      }
+
+      // Progressive Vision Side Vignettes (in 45° Tímido mode!)
+      if (state.visionMode === '45' && state.blackoutPhase === 'none') {
+        const leftStrength = 0.88 * (1 - revealFactor * 0.65);
+        const rightStrength = 0.88 * (1 - Math.max(0, state.camX) * 0.6);
+
+        const lg = ctx.createLinearGradient(0, 0, 290, 0);
+        lg.addColorStop(0, `rgba(6, 4, 3, ${leftStrength})`);
+        lg.addColorStop(1, 'rgba(6, 4, 3, 0)');
+        ctx.fillStyle = lg;
+        ctx.fillRect(0, 0, 290, H);
+
+        const rg = ctx.createLinearGradient(W, 0, W - 290, 0);
+        rg.addColorStop(0, `rgba(6, 4, 3, ${rightStrength})`);
+        rg.addColorStop(1, 'rgba(6, 4, 3, 0)');
+        ctx.fillStyle = rg;
+        ctx.fillRect(W - 290, 0, 290, H);
+      }
+
+      // Dust Motes
+      if (state.blackoutPhase !== 'pitch_black') {
+        const dt = 0.016;
+        ctx.fillStyle = 'rgba(255, 224, 150, 0.35)';
+        for (const m of state.dustMotes) {
+          m.x = (m.x + m.vx * dt + W) % W;
+          m.y += m.vy * dt;
+          if (m.y < 40) m.y = 440;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Top-Left Subtle Canvas HUD Pill (Vision angle + Name)
+      ctx.save();
+      ctx.fillStyle = 'rgba(15, 10, 8, 0.72)';
+      roundRectPath(16, 14, 244, 32, 16);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.5)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillStyle = '#fef3c7';
+      ctx.textAlign = 'left';
+      const who = state.charId === 'sofia' ? 'Sofía (Valencia)' : 'Ender (Maracaibo)';
+      const fovTxt = state.visionMode === '100' ? '100° Total' : '45° Tímido';
+      ctx.fillText(`👁️ ${fovTxt}  ·  ${who}`, 28, 34);
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 12. MAIN 60 FPS RENDER LOOP
+    // =========================================================================
+    function syncCanvasResolution() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const targetW = Math.round(rect.width * dpr);
+      const targetH = Math.round(rect.height * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+    }
+
+    function updateTimers(nowMs) {
+      // Camera smooth lerp
+      if (state.pointerActive) {
+        const ptrCamX = (state.pointerX - 0.5) * 1.4;
+        const ptrCamY = (state.pointerY - 0.5) * 0.5;
+        state.camX += (Math.max(-1, Math.min(1, ptrCamX)) - state.camX) * 0.08;
+        state.camY += (ptrCamY - state.camY) * 0.08;
+      } else {
+        state.camX += (state.camTargetX - state.camX) * 0.09;
+        state.camY += (state.camTargetY - state.camY) * 0.09;
+      }
+
+      // Decay bounce, ripple & shake
+      state.tableBounce *= 0.88;
+      state.beerRipple *= 0.94;
+      state.screenShake *= 0.86;
+
+      // Reset idle status when action completes
+      if (state.action !== 'idle' && nowMs > state.actionEnd && nowMs > state.speechEnd) {
+        state.action = 'idle';
+        state.emotion = 'happy';
+        if (state.blackoutPhase === 'none') {
+          setStatus('● En espera (Tasca viva)');
+        }
+      }
+
+      // Blackout 3-phase progression!
+      if (state.blackoutPhase === 'pitch_black' && nowMs - state.blackoutStart >= 3400) {
+        state.blackoutPhase = 'lighting_candles';
+        setStatus('🕯️ Mesonero encendiendo velas');
+        speakLine('¡Ya voy, ya voy! ¡Aquí traigo las velas!', 'happy', 'talking', 2200, 'waiter');
+      } else if (state.blackoutPhase === 'lighting_candles') {
+        const elapsed = nowMs - state.blackoutStart - 3400;
+        if (elapsed > 650 && !state.candlesLit[2]) {
+          state.candlesLit[2] = true;
+          sfx.playMatchStrike();
+        }
+        if (elapsed > 1550 && !state.candlesLit[1]) {
+          state.candlesLit[1] = true;
+          sfx.playMatchStrike();
+        }
+        if (elapsed > 2450 && !state.candlesLit[0]) {
+          state.candlesLit[0] = true;
+          sfx.playMatchStrike();
+        }
+        if (elapsed >= 3400) {
+          state.blackoutPhase = 'candles_lit';
+          setStatus('🕯️ Mesa con velas');
+          speakLine('¡Eso es! A seguir la partida a pura vela pues.', 'happy', 'talking');
+        }
+      }
+    }
+
+    function renderFrame(nowMs) {
+      syncCanvasResolution();
+      updateTimers(nowMs);
+
+      const shakeX = state.screenShake > 0.02 ? (Math.random() - 0.5) * 18 * state.screenShake : 0;
+      const shakeY = state.screenShake > 0.02 ? (Math.random() - 0.5) * 14 * state.screenShake : 0;
+      const pX = -state.camX * 92 + shakeX;
+      const pY = -state.camY * 28 + shakeY;
+
+      const revealLeft =
+        state.visionMode === '100'
+          ? 1
+          : Math.max(0, Math.min(1, (-state.camX - 0.22) / 0.52));
+
+      ctx.clearRect(0, 0, W, H);
+
+      if (state.blackoutPhase === 'pitch_black') {
+        drawBlackoutPitchDark(nowMs, pX, pY);
+        drawSpeechBubble(nowMs, pX);
+      } else {
+        drawTascaBackground(nowMs, pX, pY);
+        drawBarmanAndCounter(nowMs, pX, pY);
+        drawBackgroundCouple(nowMs, pX, pY);
+
+        if (state.blackoutPhase === 'none') {
+          drawWalkingWaiter(nowMs, pX, pY, false);
+        }
+
+        drawSideRival(nowMs, pX, pY, revealLeft);
+        drawHeroCharacter(nowMs, pX, pY);
+        drawTableAndProps(nowMs, pX, pY);
+        drawPlayerRackAndPovHands(nowMs, pX);
+
+        if (state.blackoutPhase === 'lighting_candles' || state.blackoutPhase === 'candles_lit') {
+          drawCandlelightDarknessOverlay(nowMs, pX, pY);
+          if (state.blackoutPhase === 'lighting_candles') {
+            drawWalkingWaiter(nowMs, pX, pY, true);
+          }
+          // Re-render flames cleanly above lighting veil!
+          const candleSpots = [
+            [432 + pX * 1.1, 505 + pY * 0.7],
+            [640 + pX * 1.1, 488 + pY * 0.7],
+            [848 + pX * 1.1, 505 + pY * 0.7],
+          ];
+          candleSpots.forEach(([cx, cy], idx) => {
+            if (state.candlesLit[idx]) drawTableCandle(cx, cy, true, nowMs, idx);
+          });
+        }
+
+        drawSpeechBubble(nowMs, pX);
+        drawFxOverlays(nowMs, pX, pY, revealLeft);
+      }
+
+      requestAnimationFrame(renderFrame);
+    }
+
+    // =========================================================================
+    // 13. UI & CANVAS INTERACTION BINDINGS
+    // =========================================================================
+    function setSegmentedActive(activeBtn, groupBtns) {
+      for (const b of groupBtns) {
+        if (b === activeBtn) {
+          b.classList.add('bg-[var(--primary)]', 'text-[var(--primary-foreground)]');
+          b.classList.remove('text-[var(--muted-foreground)]');
+        } else {
+          b.classList.remove('bg-[var(--primary)]', 'text-[var(--primary-foreground)]');
+          b.classList.add('text-[var(--muted-foreground)]');
+        }
+      }
+    }
+
+    const btnEnder = document.getElementById('btn-char-ender');
+    const btnSofia = document.getElementById('btn-char-sofia');
+    btnEnder.addEventListener('click', () => {
+      state.charId = 'ender';
+      setSegmentedActive(btnEnder, [btnEnder, btnSofia]);
+      speakLine('¡Aquí llegó el Maracucho! ¡Que comience el chalequeo!', 'happy', 'talking');
+    });
+    btnSofia.addEventListener('click', () => {
+      state.charId = 'sofia';
+      setSegmentedActive(btnSofia, [btnEnder, btnSofia]);
+      speakLine('¡Llegó Sofía desde Valencia! ¡Prepárense que no perdono una!', 'happy', 'talking');
+    });
+
+    const btnFov45 = document.getElementById('btn-fov-45');
+    const btnFov100 = document.getElementById('btn-fov-100');
+    btnFov45.addEventListener('click', () => {
+      state.visionMode = '45';
+      setSegmentedActive(btnFov45, [btnFov45, btnFov100]);
+    });
+    btnFov100.addEventListener('click', () => {
+      state.visionMode = '100';
+      setSegmentedActive(btnFov100, [btnFov45, btnFov100]);
+    });
+
+    const btnCamL = document.getElementById('btn-cam-left');
+    const btnCamC = document.getElementById('btn-cam-center');
+    const btnCamR = document.getElementById('btn-cam-right');
+    function selectCamPreset(preset, targetX, btn) {
+      state.camPreset = preset;
+      state.camTargetX = targetX;
+      state.camTargetY = 0;
+      state.pointerActive = false;
+      setSegmentedActive(btn, [btnCamL, btnCamC, btnCamR]);
+    }
+    btnCamL.addEventListener('click', () => selectCamPreset('left', -0.88, btnCamL));
+    btnCamC.addEventListener('click', () => selectCamPreset('center', 0, btnCamC));
+    btnCamR.addEventListener('click', () => selectCamPreset('right', 0.88, btnCamR));
+
+    const btnAudio = document.getElementById('btn-audio');
+    btnAudio.addEventListener('click', () => {
+      sfx.enabled = !sfx.enabled;
+      btnAudio.textContent = sfx.enabled ? '🔊 Voz + SFX' : '🔇 Silencio';
+      if (!sfx.enabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      } else {
+        sfx.unlock();
+      }
+    });
+
+    document.getElementById('btn-act-banter').addEventListener('click', triggerBanter);
+    document.getElementById('btn-act-wink').addEventListener('click', triggerWink);
+    document.getElementById('btn-act-play').addEventListener('click', () => triggerPlayTile(null, false));
+    document.getElementById('btn-act-knock').addEventListener('click', triggerKnock);
+    document.getElementById('btn-act-toast').addEventListener('click', () => triggerToast(true));
+    document.getElementById('btn-act-rage').addEventListener('click', triggerRage);
+    document.getElementById('btn-act-blackout').addEventListener('click', toggleBlackout);
+
+    const customInput = document.getElementById('custom-text');
+    const customEmotion = document.getElementById('custom-emotion');
+    function submitCustomSpeech() {
+      const txt = customInput.value.trim() || '¡Épale compadre, pon cuidado en la mesa!';
+      const emo = customEmotion.value || 'happy';
+      setStatus(`💬 Diciendo (${emo})`);
+      speakLine(txt, emo, 'talking');
+    }
+    document.getElementById('btn-speak-custom').addEventListener('click', submitCustomSpeech);
+    customInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitCustomSpeech();
+    });
+
+    // Pointer hover + click on Domino Rack & Left Beer Pint
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * W;
+      const y = ((e.clientY - rect.top) / rect.height) * H;
+      state.pointerX = Math.max(0, Math.min(1, x / W));
+      state.pointerY = Math.max(0, Math.min(1, y / H));
+      state.pointerActive = true;
+
+      const pX = -state.camX * 92;
+      const rxBase = 640 + pX * 0.35;
+      let foundTile = -1;
+      for (let i = 0; i < state.playerRack.length; i++) {
+        const dx = rxBase - 180 + i * 90;
+        if (Math.abs(x - dx) < 34 && y > 585 && y < 706) {
+          foundTile = i;
+          break;
+        }
+      }
+      state.hoverDominoIdx = foundTile;
+      state.hoverPlayerBeer = Math.hypot(x - (248 + pX * 1.1), y - 582) < 54;
+      canvas.style.cursor = foundTile >= 0 || state.hoverPlayerBeer ? 'pointer' : 'crosshair';
+    });
+
+    canvas.addEventListener('mouseleave', () => {
+      state.hoverDominoIdx = -1;
+      state.hoverPlayerBeer = false;
+      state.pointerActive = false;
+    });
+
+    canvas.addEventListener('click', () => {
+      sfx.unlock();
+      if (state.hoverDominoIdx >= 0) {
+        const tile = state.playerRack[state.hoverDominoIdx];
+        triggerPlayTile(tile, true);
+      } else if (state.hoverPlayerBeer) {
+        triggerToast(true);
+      }
+    });
+
+    // Keyboard shortcuts (A/Left, D/Right) when not typing inside input
+    window.addEventListener('keydown', (e) => {
+      if (document.activeElement === customInput) return;
+      if (e.key === 'a' || e.key === 'A' || e.key === 'ArrowLeft') {
+        selectCamPreset('left', -0.88, btnCamL);
+      } else if (e.key === 'd' || e.key === 'D' || e.key === 'ArrowRight') {
+        selectCamPreset('right', 0.88, btnCamR);
+      } else if (e.key === 's' || e.key === 'S') {
+        selectCamPreset('center', 0, btnCamC);
+      }
+    });
+
+    // Warm up voices list in browsers where getVoices() loads async
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+    }
+
+    // Start loop!
+    requestAnimationFrame(renderFrame);
+  })();
+  </script>
+</body>
+</html>
